@@ -1,6 +1,6 @@
 # Vision
 
-Capability AI Manager helps users and agents discover, assess, organize, install and maintain reusable agentic capabilities (skills and MCP servers).
+Agentic Asset Manager helps users and agents discover, assess, organize, install and maintain reusable agentic capabilities (skills and MCP servers).
 
 ## Problem and opportunity
 Capabilities are distributed across heterogeneous repositories and registries. Finding a candidate is not the same as establishing its provenance, safety, quality or suitability for a particular environment.

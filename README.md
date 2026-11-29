@@ -1,6 +1,8 @@
-# Agent-native project template
+# Agentic Asset Manager
 
-A reusable, domain- and stack-agnostic GitHub foundation for projects developed with human and AI contributors.
+Agentic Asset Manager helps users and agents discover, assess, organize, install and maintain reusable agentic capabilities, and create specialized agents.
+
+This repository is built on a reusable, domain- and stack-agnostic GitHub foundation for projects developed with human and AI contributors.
 
 ## Run this repository with OpenCode
 
