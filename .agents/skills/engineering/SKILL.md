@@ -9,7 +9,7 @@ description: Design and deliver maintainable software architecture, APIs, tests,
 Implementation, architecture, frontend/backend, API, security, debugging, code quality, reliability or operations.
 
 ## Procedure
-1. Inspect repository and active docs; infer current stack rather than imposing one. Select smallest maintainable design consistent with business invariants.
+1. Inspect repository and active docs; infer current stack rather than imposing one. If an active architecture document is missing, use docs/templates/architecture.md as guidance and create docs/architecture.md only when authorized. Preserve the template and follow AGENTS.md language conventions. Select smallest maintainable design consistent with business invariants.
 2. Specify boundaries, trust zones, component contracts, error handling and API schemas (OpenAPI for HTTP APIs where useful). Separate responsibilities and trust boundaries where appropriate.
 3. Implement with focused changes, safe dependency choices and compatible API/schema evolution. Coordinate migrations and datasets with `data-management`.
 4. Validate on server, enforce authorization and least privilege, keep secrets server-side, consider abuse controls for public writes. Apply accessibility and responsive UX where relevant.
