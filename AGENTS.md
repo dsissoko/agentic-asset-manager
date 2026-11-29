@@ -2,6 +2,13 @@
 
 Applies to all AI agents and human contributors. Read the [active documentation index](docs/README.md) and relevant project documents before acting. Distinguish vision, business/domain, functional requirements, architecture and roadmap; do not assume a technology or invent project requirements. Use only relevant tools and procedures; verify availability and permissions. Keep the project independent of any particular agent runtime, language or cloud provider.
 
+## Language and documentation conventions
+
+- Keep shared project artifacts in English: documentation, reusable templates, internal skills and agent definitions, issues, pull requests and commit messages. Generated agents may use a different instruction language when explicitly requested.
+- Interact with the user in their preferred or current conversation language, including explanations, recommendations, questions and approval requests. Honor explicit language changes. Preserve native harness syntax, identifiers, tool arguments and source quotations as appropriate.
+- Keep a single English template collection in [docs/templates/](docs/templates/README.md). Read active documents under docs/ first; if a required document is missing, use its template as a guide and create a separate active document only when authorized. Never fill in, translate or overwrite the reusable template itself. Do not invent missing requirements.
+- Generated agents should follow the user's requested interaction language by default unless their mission requires a different language. No translation service or language-specific template copies are required.
+
 ## Authority and continuity
 
 GitHub code, issues, pull requests, checks and project documentation are the durable source of truth. Inspect actual state before claiming progress. Record significant decisions in documentation and keep specifications, implementation and tests consistent.
