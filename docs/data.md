@@ -18,3 +18,6 @@ Do not persist secrets, sensitive test data or unnecessary personal information.
 
 ## Verification
 Catalog schemas, identifiers, paths and validation procedures are deliverables of #16; this document specifies their business contract, not a completed implementation.
+
+## Composition artifacts
+Installation plans and results reference qualified capability versions, target harness, scope, method (native or APM), changed paths, approval and verification evidence. Generated agent files are separate from capability catalogs; record mission, target harness/version if specific, selected capabilities and intended permissions. Do not add a fourth catalog in M2 solely for these artifacts. Never store credentials in agent files or installation reports.
