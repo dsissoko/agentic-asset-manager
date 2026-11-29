@@ -17,9 +17,3 @@ Prefer assembly and integration of existing capabilities. Tool selection and act
 - OpenCode lead: [GCS-ZHN opencode-agent-creator](https://github.com/GCS-ZHN/opencode-agents/blob/main/skills/opencode-agent-creator/SKILL.md).
 - Alternative: [tumf opencode-agent-creator](https://github.com/tumf/skills/blob/main/opencode-agent-creator/SKILL.md).
 These source files are publicly discoverable, not qualified. Verify license, pinned version, dependencies, static security, current OpenCode schema and isolated functional/permission tests before adoption.
-
-### Additional candidates for #15
-- [Microsoft MarkItDown](https://github.com/microsoft/markitdown): local document-to-Markdown conversion, including official MCP. Evaluate extraction fidelity, token cost, platform compatibility and restricted local file/network access; local conversion is preferred where suitable.
-- [Superpowers](https://github.com/obra/superpowers): reusable planning, delegated execution and verification skills. Evaluate selected skills individually for applicability outside software development, portability, permissions and overlap with native harness features. Do not install the full framework by default.
-- Evaluate [OpenCode native subagents](https://opencode.ai/docs/agents/) for parallel, long-running work and permission boundaries. Distinguish background execution from durable recovery after interruption; verify both rather than assuming support.
-These are candidates for the capability catalog and potential Manager dependencies, not approved integrations. Record qualification evidence before adopting any dependency.
