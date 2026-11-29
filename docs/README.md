@@ -8,8 +8,8 @@
 
 - [Vision](vision.md): purpose, audience and value.
 - [Business / Domain](business.md): concepts, vocabulary and rules.
-- [Functional Specification](functional.md): commands and qualification workflow.
-- [Architecture](architecture.md): native agentic harnesses, APM and security.
+- [Functional Specification](functional.md): six commands, qualification, installation and agent creation.
+- [Architecture](architecture.md): native agentic harnesses, optional APM, agent authoring and security.
 - [Roadmap](roadmap.md): outcomes, milestones and priorities.
 - [Data](data.md): catalogs and audit contracts.
 
