@@ -9,7 +9,7 @@ description: Design, validate and manage data throughout its lifecycle, whether 
 Data modeling, contracts, input/output validation, reference datasets, initialization, imports, migrations, transformations, caches, data quality or lifecycle changes.
 
 ## Procedure
-1. Read relevant project documents, especially docs/data.md, and inspect actual interfaces and constraints. Identify entities, identities, relationships, formats, units and invariants before choosing storage.
+1. Read relevant project documents, especially docs/data.md (if absent, consult docs/templates/data.md and create a separate active document only when authorized), and inspect actual interfaces and constraints. Identify entities, identities, relationships, formats, units and invariants before choosing storage. Preserve the reusable template and follow AGENTS.md language conventions.
 2. Identify sources, ownership, provenance, sensitivity and lifecycle. Distinguish reference data, initialization/test fixtures, runtime/user data and derived data. Treat persistence as optional.
 3. Validate data structurally and semantically at appropriate boundaries. Define missing/invalid input handling, deduplication, freshness and quality checks. Keep deterministic checks separate from probabilistic extraction or interpretation.
 4. For applicable imports and initialization, version schemas and reference inputs, use stable keys and make repeated runs idempotent. Separate migrations, reference imports, fixtures and runtime writes. Verify repeat runs and actual results.
