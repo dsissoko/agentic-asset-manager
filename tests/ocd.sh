@@ -80,9 +80,10 @@ printf 'PASS: version comparison rejects misleading numeric suffixes\n'
 
 NO_CURL_TOOLS="$TEST_ROOT/no-curl-tools"
 mkdir -p "$NO_CURL_TOOLS"
-for tool in bash cat env grep mkdir rm rmdir sleep opencode; do
+for tool in bash cat env grep mkdir rm rmdir sleep; do
   ln -s "$(command -v "$tool")" "$NO_CURL_TOOLS/$tool"
 done
+ln -s "$TOOLS/opencode" "$NO_CURL_TOOLS/opencode"
 if output="$(PATH="$NO_CURL_TOOLS" OCD_HOME="$runtime" "$SCRIPT" 2>&1)"; then
   fail 'missing curl unexpectedly succeeded'
 fi
