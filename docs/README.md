@@ -2,7 +2,7 @@
 
 ## Generic foundation
 
-- [Governance](governance/README.md): repository setup and contributor-agent acceptance tests.
+- [Governance](governance/README.md): repository setup, optional local GitHub access, and contributor-agent acceptance tests. GitHub access setup is only needed if you choose to manage or contribute through Git/GitHub.
 - [Reusable documentation templates](templates/README.md): English templates for project specifications, operations and decision records.
 
 ## Active documentation

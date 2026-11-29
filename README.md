@@ -13,7 +13,7 @@ The script starts a loopback-only server, waits for its health endpoint, opens t
 ## Getting started
 
 1. Read [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-2. Follow the [repository setup checklist](docs/governance/repository-bootstrap.md).
+2. Follow the canonical [repository setup and optional GitHub access guide](docs/governance/repository-bootstrap.md). GitHub authentication is needed only if you choose to manage or contribute through Git/GitHub.
 3. Define project-specific requirements using the [documentation index](docs/README.md) and [reusable English templates](docs/templates/README.md) before substantive implementation.
 4. Work through issues, scoped pull requests, explicit merge approval and separate release approval.
 

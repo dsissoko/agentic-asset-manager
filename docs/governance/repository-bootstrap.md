@@ -1,12 +1,121 @@
-# Repository bootstrap and governance
+# Repository bootstrap, optional GitHub access and governance
 
-This document records the initial setup and the procedure to reproduce it.
+This is the canonical procedure for repository creation, optional local GitHub
+access, and repository governance. Cloning and reading the project do not
+require a GitHub token. Follow the local GitHub access section only if you want
+to manage or contribute to the project through Git and GitHub (`gh`, issues,
+pull requests, checks, fetch/push).
 
-## 1. Repository creation
+## 1. Create or clone the repository
 
-Create the GitHub repository with the MIT license and the default branch `main`. Initialize the repository before creating working branches.
+Create the GitHub repository with the MIT license and the default branch
+`main`. Initialize the repository before creating working branches.
 
-## 2. Agent working agreement and release automation
+For local use, clone the repository using its GitHub URL and enter the working
+tree. Confirm `git remote -v` points to the intended repository and
+`git status --short --branch` shows the expected branch and a clean or
+understood working tree.
+
+## 2. Optional: configure local GitHub access
+
+This section is only for users who want to manage or contribute through GitHub.
+For these GitHub operations, a personal access token is required and must be
+available in the standard `GITHUB_TOKEN` environment variable during setup.
+This is **not** required to clone/read the project or launch OpenCode with
+`./ocd.sh`.
+
+### Create a least-privilege token
+
+Prefer a fine-grained personal access token scoped only to this repository, with
+the minimum permissions needed for the work:
+
+| Repository permission | Access |
+|---|---|
+| Metadata | Read-only (required by GitHub) |
+| Contents | Read and write |
+| Issues | Read and write |
+| Pull requests | Read and write |
+| Actions | Read-only |
+
+Add **Workflows** permission only when editing workflow files. If an operation
+is denied, determine the exact permission it requires and grant only that
+permission. A classic token with `repo` is an alternative when fine-grained
+tokens are not supported; add `workflow` only when editing workflow files.
+Prefer a short expiry, rotate before expiry, revoke tokens that are no longer
+needed or may have been exposed, and authorize SSO where required by the
+organization.
+
+Create tokens through GitHub's [personal access token settings](https://github.com/settings/personal-access-tokens).
+Do not put the token in a repository file (tracked or ignored), command
+argument, documentation, issue, pull request, screenshot, test fixture or log.
+Never echo or otherwise print it. Avoid shell history by prompting silently and
+export it only in the current shell:
+
+```bash
+read -r -s -p 'GitHub token: ' GITHUB_TOKEN
+printf '\n'
+export GITHUB_TOKEN
+```
+
+For repeated use, prefer a trusted secret manager or an OS-protected credential
+store; never persist the token in the repository. Unset it when it is no longer
+needed or close the shell.
+
+### Authenticate GitHub CLI and Git
+
+With `GITHUB_TOKEN` exported, GitHub CLI uses it for GitHub API requests without
+requiring a separate login or copying the token into CLI configuration. Configure
+Git to delegate HTTPS credentials to the CLI:
+
+```bash
+gh auth status
+gh auth setup-git
+git config --global --get-all credential.helper
+```
+
+`gh auth status` should report the authenticated account using the environment
+token without printing it. `gh auth setup-git` configures Git to use GitHub CLI
+as its credential helper, enabling non-interactive HTTPS Git operations while
+the token remains available in the shell. The helper configuration is not the
+token itself. Do not run `gh auth login` to persist this environment token; use
+the approved operating-system/secret-manager workflow instead if persistent
+authentication is needed.
+
+### Verify access
+
+Run these commands from the repository. They should show the authenticated
+account, repository and issue/PR data, then fetch without an interactive
+credential prompt:
+
+```bash
+gh auth status
+gh repo view
+gh issue list
+gh pr list
+git fetch origin
+```
+
+If you need to verify write access, optionally push a disposable scratch branch
+and delete it immediately afterward. Never push directly to `main`:
+
+```bash
+scratch_branch="auth-check-$(date +%Y%m%d%H%M%S)"
+git push origin "HEAD:refs/heads/$scratch_branch"
+git push origin --delete "$scratch_branch"
+```
+
+If remote deletion is denied by policy after the test push succeeds, ask a
+maintainer to remove the scratch branch. Confirm the result with
+`git status --short --branch`.
+
+`./ocd.sh` is an optional launcher check for users who choose to run this
+repository with OpenCode. It does not require `GITHUB_TOKEN` and deliberately
+removes inherited GitHub token variables from OpenCode child processes. Perform
+GitHub operations in the host terminal; the launcher is not a token-forwarding
+mechanism. `OPENCODE_PASSWORD` is a separate, optional OpenCode server password;
+see the [README](../../README.md).
+
+## 3. Agent working agreement and release automation
 
 Create a working branch from `main` and submit a pull request containing:
 
@@ -18,7 +127,7 @@ Create a working branch from `main` and submit a pull request containing:
 
 Review and merge the bootstrap PR. For this repository, PR #1 was merged.
 
-## 3. Protect main
+## 4. Protect main
 
 In GitHub, open Settings → Rules → Rulesets → New ruleset → New branch ruleset.
 
@@ -37,7 +146,7 @@ Create the ruleset. Zero required reviews permits a solo maintainer to merge; it
 
 The maintainer reported completing this setup. The ruleset has not been independently inspected through the connector.
 
-## 4. Verify Release Please
+## 5. Verify Release Please
 
 Under Settings → Actions → General → Workflow permissions, enable Allow GitHub Actions to create and approve pull requests and save (subject to organization policy). The default token permission can remain read-only because the release workflow explicitly requests write permissions; Read and write permissions is an alternative, broader default, not required by this workflow. The workflow explicitly requests contents, issues and pull-requests write permissions. Verify actual workflow execution in the Actions tab; do not assume that a successful merge proves automation works.
 
@@ -45,17 +154,17 @@ Use Conventional Commits, including `feat:` and `fix:` for release-worthy change
 
 For new repositories, configure `initial-version: "0.1.0"` in the root package (`packages["."]`) of `release-please-config.json`. This defines the first release only, independently of the unreleased manifest baseline. Keep this setting after publication; subsequent versions are calculated from release history and Conventional Commits. Do not use a persistent `release-as` override. Verify the first generated release PR proposes 0.1.0 before merging. The first release v0.1.0 was observed by the maintainer after merging the release PR. GitHub Actions may require approval for pull_request workflow runs created by the native GITHUB_TOKEN. Retain external-contributor approval settings and the native token. To avoid redundant approval, Generic validation ignores PRs changing only the three release metadata files: `.release-please-manifest.json`, `CHANGELOG.md`, and `version.txt`. This is a path-based exception, not an author-based exception: human PRs changing only these files are also excluded. Reserve these files for release automation; exceptional manual edits require explicit maintainer review and, where needed, manual validation via workflow_dispatch on the working branch. Any PR touching other files still triggers Generic validation. Review the entire release PR, its version and changelog before approving its merge; do not merge unrelated changes as release metadata. Verify the next automated release PR has no Generic validation approval request.
 
-## 5. Additional generic settings
+## 6. Additional generic settings
 
 - Settings → General → Pull Requests: prefer squash merging and automatically delete head branches after merge.
 - Use Conventional Commit PR titles. Keep Generic validation non-mandatory in the ruleset while it uses path exclusions; otherwise skipped release PR checks can remain pending and block merging. See the release metadata review procedure above.
 - Enable private vulnerability reporting and secret scanning/push protection where supported. Verify actual settings rather than assuming they were applied.
 - Choose issue labels and milestones by project outcomes; milestones do not automatically correspond to SemVer releases.
 
-## 6. Day-to-day workflow
+## 7. Day-to-day workflow
 
 All agents must read AGENTS.md, inspect the current repository state, branch from main, use Conventional Commits, open a PR and report actual checks. Never push directly to main or bypass protection. Only merge or publish releases with explicit approval. Keep documentation and implementation aligned.
 
-## 7. Documentation templates and language
+## 8. Documentation templates and language
 
 Retain the six reusable English project templates under `docs/templates/project/`. Initialize active project specifications in `docs/project/` and runtime documentation in `docs/operations/` using `docs/templates/operations/` when applicable. Record consequential decisions of any category in `docs/dr/` using `docs/templates/dr.md`. When scope is authorized, never populate or translate the template originals during product work. Follow the language policy in AGENTS.md: English shared artifacts, user-facing interaction in the user's preferred language. No additional language-specific template set is required.
