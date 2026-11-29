@@ -16,7 +16,7 @@ GitHub code, issues, pull requests, checks and project documentation are the dur
 ## Authorization boundaries
 
 1. Discuss and scope: clarify needs, check existing issues, propose acceptance criteria. Create or update issues only when authorized.
-2. Implement: when authorized, branch from current main, make changes, test, document and open a pull request. Never push directly to main. The main branch is protected by the Main Protection ruleset; never bypass it. See [repository bootstrap and governance](docs/repository-bootstrap.md) for the setup and release workflow.
+2. Implement: when authorized, branch from current main, make changes, test, document and open a pull request. Never push directly to main. The main branch is protected by the Main Protection ruleset; never bypass it. See [repository bootstrap and governance](docs/governance/repository-bootstrap.md) for the setup and release workflow.
 3. Merge: requires explicit approval.
 4. Release: requires distinct explicit approval. Release Please prepares release pull requests; merging a release PR publishes the release.
 
