@@ -9,7 +9,7 @@ description: Define product vision, domain vocabulary, functional journeys, UX, 
 New product, ambiguous requirement, UX decision, domain change, roadmap or feature acceptance.
 
 ## Procedure
-1. Read active docs/vision.md, docs/business.md, docs/functional.md, docs/roadmap.md and relevant GitHub issues; identify what is fact, hypothesis or undecided.
+1. Read active docs/vision.md, docs/business.md, docs/functional.md, docs/roadmap.md and relevant GitHub issues; if active documents are absent, consult the corresponding docs/templates/ files and create separate active documents only when authorized. Preserve the reusable templates. Follow AGENTS.md language conventions; identify what is fact, hypothesis or undecided.
 2. Clarify actors, pain points, measurable outcome, scope and non-goals. Ask only questions whose answers materially change implementation.
 3. Model domain terms, business identities, lifecycle, invariants and examples **before** designing database tables or UI controls.
 4. Describe relevant user journeys, accessibility, interaction and error states, privacy expectations and acceptance tests.
