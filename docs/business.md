@@ -1,7 +1,7 @@
 # Business / Domain
 
 ## Actors and stakeholders
-The user requests capabilities and approves sensitive actions and adaptations. The manager agent coordinates discovery, qualification and maintenance. Upstream maintainers publish capabilities; discovery tools locate candidates; harnesses execute them.
+The user requests capabilities and approves sensitive actions and adaptations. The manager agent coordinates discovery, qualification, installation, agent creation and maintenance. Upstream maintainers publish capabilities; discovery tools locate candidates; harnesses execute them.
 
 ## Domain vocabulary
 - Capability: a skill or MCP server with an identifiable upstream origin and version.
@@ -18,3 +18,6 @@ Discovery is not approval. Distinguish intrinsic quality from environmental suit
 
 ## Lifecycle
 A candidate is discovered, assessed, tested and assigned an evidence-backed disposition. Maintenance revisits upstream changes, vulnerabilities, local adaptations and environmental compatibility; requalification is necessary when relevant changes invalidate evidence. Skills may be vendored and patched locally; MCP adaptations should prefer configuration. Preserve upstream identity and local changes for synchronization.
+
+## Environment composition and agent creation
+Install only selected, qualified capabilities compatible with the target environment, after user approval. Native installation is a first-class alternative to APM. A specialized business agent is optional: recommend one only if its dedicated mission and selected capabilities justify it. Users may also request an agent independently of any installation, using existing capabilities or none. The Manager must not implicitly enrich itself or replace the user's default agent. Users choose whether to switch agents. Use least privilege and explicit approval for permission changes.
