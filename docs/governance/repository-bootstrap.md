@@ -55,3 +55,7 @@ For new repositories, configure `initial-version: "0.1.0"` in the root package (
 ## 6. Day-to-day workflow
 
 All agents must read AGENTS.md, inspect the current repository state, branch from main, use Conventional Commits, open a PR and report actual checks. Never push directly to main or bypass protection. Only merge or publish releases with explicit approval. Keep documentation and implementation aligned.
+
+## 7. Documentation templates and language
+
+Retain the six reusable English project templates under `docs/templates/project/`. Initialize active project specifications in `docs/project/` and runtime documentation in `docs/operations/` using `docs/templates/operations/` when applicable. Record consequential decisions of any category in `docs/dr/` using `docs/templates/dr.md`. When scope is authorized, never populate or translate the template originals during product work. Follow the language policy in AGENTS.md: English shared artifacts, user-facing interaction in the user's preferred language. No additional language-specific template set is required.

@@ -1,15 +1,16 @@
 # Active documentation index
 
-- [Repository setup and governance](repository-bootstrap.md)
-- [Decision records](adr/README.md)
-- [Agent acceptance tests](operations/agent-evaluation.md)
+## Generic foundation
 
-## Core project documents (templates)
+- [Governance](governance/README.md): repository setup and contributor-agent acceptance tests.
+- [Reusable documentation templates](templates/README.md): English templates for project specifications, operations and decision records.
 
-- [Vision](vision.md): purpose, audience and value.
-- [Business / Domain](business.md): concepts, vocabulary and rules.
-- [Functional Specification](functional.md): requirements and user journeys.
-- [Architecture](architecture.md): design, constraints and decisions.
-- [Roadmap](roadmap.md): outcomes, milestones and priorities.
+## Active documentation
 
-These are intentionally empty templates until the project defines its scope. Use the [Data specification](data.md) when relevant, including for transient data; add operations specifications only when applicable. Do not invent content to fill placeholders. Mark superseded documents explicitly. Keep documentation synchronized with actual behavior and record unresolved decisions.
+- [Project specifications](project/README.md): vision, business, functional specification, architecture, data and roadmap.
+- [Product operations](operations/README.md): runtime, deployment and maintenance documentation when applicable.
+- [Decision records](dr/README.md): consequential decisions across all domains.
+
+Create active documents under the matching directory from reusable templates when authorized. Missing active documents are not permission to invent requirements. Keep templates unchanged during product specification work, preserve decision history and synchronize active documentation with actual behavior.
+
+The shared documentation and templates remain in English; user-facing interaction follows [AGENTS.md](../AGENTS.md).
