@@ -1,9 +1,13 @@
 # Active documentation index
 
-- [Repository setup and governance](repository-bootstrap.md)
-- [Decision records](adr/README.md)
-- [Agent acceptance tests](operations/agent-evaluation.md)
+## Generic foundation
+
+- [Governance](governance/README.md): repository setup and contributor-agent acceptance tests.
 - [Reusable documentation templates](templates/README.md)
+
+## Project documentation
+
+- [Decision records](adr/README.md)
 
 ## Core project documents
 
