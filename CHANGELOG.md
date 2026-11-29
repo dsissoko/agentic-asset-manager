@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/dsissoko/capability-ai-manager/compare/v0.1.0...v0.1.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* avoid redundant CI approval for release metadata ([#7](https://github.com/dsissoko/capability-ai-manager/issues/7)) ([63be907](https://github.com/dsissoko/capability-ai-manager/commit/63be907d74f8b952285bd515f5ea79c0da0ccc78))
+
 ## 0.1.0 (2026-11-29)
 
 
