@@ -27,6 +27,62 @@ if [[ "${1:-}" == '--help' || "${1:-}" == '-h' ]]; then
   exit 0
 fi
 
+ENV_FILE="$SCRIPT_DIR/.a2m/config/.env"
+if [[ -f "$ENV_FILE" ]]; then
+  env_file_keys=' '
+  line_number=0
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    ((line_number += 1))
+    line="${line#"${line%%[![:space:]]*}"}"
+    [[ -z "$line" || "$line" == \#* ]] && continue
+    if [[ ! "$line" =~ ^([A-Z_][A-Z0-9_]*)[[:space:]]*=[[:space:]]*(.*)$ ]]; then
+      printf '[ocd] Invalid setting in %s at line %s. Use KEY=VALUE assignments.\n' \
+        "$ENV_FILE" "$line_number" >&2
+      exit 2
+    fi
+    key="${BASH_REMATCH[1]}"
+    value="${BASH_REMATCH[2]}"
+    value="${value%"${value##*[![:space:]]}"}"
+    case "$key" in
+      OPENCODE_PASSWORD|OCD_HOME|OCD_PORT) ;;
+      *)
+        printf '[ocd] Unsupported setting %s in %s at line %s.\n' \
+          "$key" "$ENV_FILE" "$line_number" >&2
+        exit 2
+        ;;
+    esac
+    case "$env_file_keys" in
+      *" $key "*)
+        printf '[ocd] Duplicate setting %s in %s at line %s.\n' \
+          "$key" "$ENV_FILE" "$line_number" >&2
+        exit 2
+        ;;
+    esac
+    env_file_keys+="$key "
+    if [[ ${!key+x} != x ]]; then
+      if [[ "$value" == \'* || "$value" == \"* ]]; then
+        quote="${value:0:1}"
+        if [[ ${#value} -lt 2 || "${value: -1}" != "$quote" ]]; then
+          printf '[ocd] Invalid quoting for %s in %s at line %s.\n' \
+            "$key" "$ENV_FILE" "$line_number" >&2
+          exit 2
+        fi
+        value="${value:1:${#value}-2}"
+        if [[ "$value" == *"$quote"* ]]; then
+          printf '[ocd] Invalid quoting for %s in %s at line %s.\n' \
+            "$key" "$ENV_FILE" "$line_number" >&2
+          exit 2
+        fi
+      elif [[ "$value" == *\'* || "$value" == *\"* ]]; then
+        printf '[ocd] Invalid quoting for %s in %s at line %s.\n' \
+          "$key" "$ENV_FILE" "$line_number" >&2
+        exit 2
+      fi
+      printf -v "$key" '%s' "$value"
+    fi
+  done <"$ENV_FILE"
+fi
+
 missing_tools=()
 for tool in cat curl mkdir rm rmdir sleep; do
   if ! command -v "$tool" >/dev/null 2>&1; then
@@ -131,7 +187,7 @@ export XDG_STATE_HOME="$STATE_DIR"
 export XDG_CACHE_HOME="$CACHE_DIR"
 unset OPENCODE_DB OPENCODE_DATA_DIR OPENCODE_SESSION_ID \
   OPENCODE_TERMINAL OPENCODE_CONFIG OPENCODE_CONFIG_CONTENT \
-  OPENCODE_SERVER_PASSWORD OPENCODE_SERVER_USERNAME
+  OPENCODE_SERVER_PASSWORD OPENCODE_SERVER_USERNAME GITHUB_TOKEN GH_TOKEN
 export OPENCODE_PASSWORD="${OPENCODE_PASSWORD:-secret}"
 
 port="$OCD_PORT"

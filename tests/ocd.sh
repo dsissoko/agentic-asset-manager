@@ -51,6 +51,21 @@ contains() {
 }
 
 runtime="$TEST_ROOT/runtime"
+CONFIG_DIR="$REPO_ROOT/.a2m/config"
+LOCAL_ENV="$CONFIG_DIR/.env"
+if [[ -e "$LOCAL_ENV" ]]; then
+  fail 'real local .env exists; refusing to modify it during tests'
+fi
+git check-ignore -q -- .a2m/config/.env || fail 'local .env is not ignored by Git'
+if git check-ignore -q -- .a2m/config/.env.example; then
+  fail 'the example env file is incorrectly ignored by Git'
+fi
+mkdir -p "$CONFIG_DIR"
+cleanup_local_env() {
+  rm -f "$LOCAL_ENV"
+}
+trap 'cleanup_local_env; rm -rf "$TEST_ROOT"' EXIT
+
 NO_OPENCODE_TOOLS="$TEST_ROOT/no-opencode-tools"
 mkdir -p "$NO_OPENCODE_TOOLS"
 for tool in bash cat curl env grep mkdir rm rmdir sleep; do
@@ -104,6 +119,65 @@ grep -Fq -- '--server http://127.0.0.1:4097 --session test-session|secret' "$MOC
 [[ ! -e "$runtime/launcher.lock" ]] || fail 'launcher lock was not cleaned up'
 [[ "$output" != *secret* ]] || fail 'default password was printed to the terminal'
 printf 'PASS: mocked server readiness, isolated runtime, TUI forwarding and cleanup\n'
+
+LOCAL_LOG="$TEST_ROOT/file-opencode.log"
+cat >"$LOCAL_ENV" <<'LOCAL_ENV_CONTENT'
+# supported, local values
+OCD_PORT=4110
+OPENCODE_PASSWORD='local-file-password'
+LOCAL_ENV_CONTENT
+printf 'OCD_HOME=%s\n' "$TEST_ROOT/file-runtime" >>"$LOCAL_ENV"
+LOCAL_HOME="$TEST_ROOT/file-runtime"
+MOCK_LOG="$LOCAL_LOG" output="$(PATH="$TOOLS" env -u OCD_HOME -u OCD_PORT -u OPENCODE_PASSWORD \
+  "$SCRIPT" --session env-file-test 2>&1)"
+grep -Fq 'serve --hostname 127.0.0.1 --port 4110|local-file-password' "$LOCAL_LOG" || \
+  fail 'local env values were not loaded by the launcher'
+[[ -d "$LOCAL_HOME/config" ]] || fail 'relative OCD_HOME was not resolved against repository root'
+[[ "$output" != *local-file-password* ]] || fail 'local password was printed to the terminal'
+printf 'PASS: local env file loads supported settings without exposing secrets\n'
+
+OVERRIDE_RUNTIME="$TEST_ROOT/override-runtime"
+OVERRIDE_LOG="$TEST_ROOT/override-opencode.log"
+rm -rf "$LOCAL_HOME"
+MOCK_LOG="$OVERRIDE_LOG" output="$(PATH="$TOOLS" OCD_HOME="$OVERRIDE_RUNTIME" OCD_PORT=4111 \
+  OPENCODE_PASSWORD=exported-password "$SCRIPT" --session env-override-test 2>&1)"
+grep -Fq 'serve --hostname 127.0.0.1 --port 4111|exported-password' "$OVERRIDE_LOG" || \
+  fail 'exported environment values did not override local env values'
+[[ ! -e "$LOCAL_HOME" ]] || fail 'an absolute OCD_HOME override did not take precedence over local env'
+printf 'PASS: exported launcher variables override local env values\n'
+
+NONCE="$TEST_ROOT/should-not-run"
+printf 'OCD_PORT=4112\nOPENCODE_PASSWORD=ignored\nBAD_KEY=$(touch %s)\n' "$NONCE" >"$LOCAL_ENV"
+if output="$(PATH="$TOOLS" OCD_HOME="$TEST_ROOT/invalid-runtime" "$SCRIPT" 2>&1)"; then
+  fail 'unsupported local env key unexpectedly succeeded'
+fi
+contains "$output" 'Unsupported setting BAD_KEY'
+[[ ! -e "$NONCE" ]] || fail 'local env file executed shell command substitution'
+[[ ! -e "$TEST_ROOT/invalid-runtime" ]] || fail 'invalid local env created runtime state'
+[[ "$output" != *ignored* ]] || fail 'local env secret value was printed in error output'
+printf 'PASS: unsupported env keys fail safely without executing shell syntax\n'
+
+printf 'GITHUB_TOKEN=not-a-real-token\n' >"$LOCAL_ENV"
+if output="$(PATH="$TOOLS" OCD_HOME="$TEST_ROOT/github-runtime" "$SCRIPT" 2>&1)"; then
+  fail 'GITHUB_TOKEN was unexpectedly accepted from local env'
+fi
+contains "$output" 'Unsupported setting GITHUB_TOKEN'
+[[ "$output" != *not-a-real-token* ]] || fail 'unsupported token value was printed'
+printf 'PASS: GitHub credentials are rejected from local launcher env\n'
+
+NONCE="$TEST_ROOT/supported-value-should-not-run"
+printf 'OPENCODE_PASSWORD=$(touch %s)\n' "$NONCE" >"$LOCAL_ENV"
+LITERAL_LOG="$TEST_ROOT/literal-value-opencode.log"
+MOCK_LOG="$LITERAL_LOG" output="$(PATH="$TOOLS" env -u OPENCODE_PASSWORD \
+  OCD_HOME="$TEST_ROOT/literal-runtime" \
+  "$SCRIPT" 2>&1)"
+LITERAL_PASSWORD="\$(touch $NONCE)"
+grep -Fq -- "serve --hostname 127.0.0.1 --port 4097|$LITERAL_PASSWORD" "$LITERAL_LOG" || \
+  { cat "$LITERAL_LOG" >&2; fail 'shell syntax in a supported value was not retained literally'; }
+[[ ! -e "$NONCE" ]] || fail 'supported local env value executed shell syntax'
+printf 'PASS: shell syntax in a supported value is treated as data, not executed\n'
+
+rm -f "$LOCAL_ENV"
 
 CUSTOM_RUNTIME="$TEST_ROOT/custom-runtime"
 CUSTOM_LOG="$TEST_ROOT/custom-opencode.log"

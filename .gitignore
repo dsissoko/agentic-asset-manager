@@ -1,2 +1,3 @@
 # Per-project OpenCode configuration and runtime state
 /.nodocs/opencode/
+/.a2m/config/.env
