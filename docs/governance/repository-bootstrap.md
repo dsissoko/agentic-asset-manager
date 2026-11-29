@@ -58,4 +58,4 @@ All agents must read AGENTS.md, inspect the current repository state, branch fro
 
 ## 7. Documentation templates and language
 
-Retain the six reusable English templates under `docs/templates/`. Initialize active project documentation in `docs/` from copies when scope is authorized; never populate or translate the template originals during product work. Follow the language policy in AGENTS.md: English shared artifacts, user-facing interaction in the user's preferred language. No additional language-specific template set is required.
+Retain the six reusable English project templates under `docs/templates/project/`. Initialize active project specifications in `docs/project/` and runtime documentation in `docs/operations/` using `docs/templates/operations/` when applicable. Record consequential decisions of any category in `docs/dr/` using `docs/templates/dr.md`. When scope is authorized, never populate or translate the template originals during product work. Follow the language policy in AGENTS.md: English shared artifacts, user-facing interaction in the user's preferred language. No additional language-specific template set is required.
