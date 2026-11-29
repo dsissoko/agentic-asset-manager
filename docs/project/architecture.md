@@ -1,7 +1,7 @@
 # Architecture
 
 ## Architectural foundation
-Capability AI Manager is a portable domain solution built on existing **agentic harnesses** (such as OpenCode, Claude Code, Codex and GitHub Copilot). It does not implement a new harness. Prefer native agent instructions, skills, MCP integrations and command mechanisms.
+Agentic Asset Manager is a portable domain solution built on existing **agentic harnesses** (such as OpenCode, Claude Code, Codex and GitHub Copilot). It does not implement a new harness. Prefer native agent instructions, skills, MCP integrations and command mechanisms.
 
 APM (Agent Package Manager) is an optional unification layer for packaging, dependency resolution and deployment where supported. Version dependency declarations and the resolved lockfile using the format supported by the selected APM version. APM does not guarantee identical runtime semantics or security across harnesses.
 
@@ -16,7 +16,7 @@ APM (Agent Package Manager) is an optional unification layer for packaging, depe
 ```mermaid
 flowchart TD
   U[User] --> H[Agentic harness]
-  H --> A[Capability AI Manager]
+  H --> A[Agentic Asset Manager]
   P[Optional APM dependency management] --> H
   A --> N[Native file and MCP configuration]
   N --> H
