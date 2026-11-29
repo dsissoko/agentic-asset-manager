@@ -6,12 +6,12 @@ Applies to all AI agents and human contributors. Read the [active documentation 
 
 - Keep shared project artifacts in English: documentation, reusable templates, internal skills and agent definitions, issues, pull requests and commit messages. Generated agents may use a different instruction language when explicitly requested.
 - Interact with the user in their preferred or current conversation language, including explanations, recommendations, questions and approval requests. Honor explicit language changes. Preserve native harness syntax, identifiers, tool arguments and source quotations as appropriate.
-- Keep a single English template collection in [docs/templates/](docs/templates/README.md). Read active documents under docs/ first; if a required document is missing, use its template as a guide and create a separate active document only when authorized. Never fill in, translate or overwrite the reusable template itself. Do not invent missing requirements.
+- Keep a single English template collection in [docs/templates/](docs/templates/README.md). Read active documents under `docs/project/` and `docs/operations/` first; if a required document is missing, use its template as a guide and create a separate active document only when authorized. Never fill in, translate or overwrite the reusable template itself. Do not invent missing requirements.
 - Generated agents should follow the user's requested interaction language by default unless their mission requires a different language. No translation service or language-specific template copies are required.
 
 ## Authority and continuity
 
-GitHub code, issues, pull requests, checks and project documentation are the durable source of truth. Inspect actual state before claiming progress. Record significant decisions in documentation and keep specifications, implementation and tests consistent.
+GitHub code, issues, pull requests, checks and project documentation are the durable source of truth. Inspect actual state before claiming progress. Record significant decisions in [docs/dr/](docs/dr/README.md) regardless of category and keep specifications, implementation and tests consistent.
 
 ## Authorization boundaries
 
