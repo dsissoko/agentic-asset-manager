@@ -3,25 +3,14 @@
 ## Generic foundation
 
 - [Governance](governance/README.md): repository setup and contributor-agent acceptance tests.
-- [Reusable documentation templates](templates/README.md)
+- [Reusable documentation templates](templates/README.md): English templates for project specifications, operations and decision records.
 
-## Project documentation
+## Active documentation
 
-- [Decision records](adr/README.md)
+- [Project specifications](project/README.md): vision, business, functional specification, architecture, data and roadmap.
+- [Product operations](operations/README.md): runtime, deployment and maintenance documentation when applicable.
+- [Decision records](dr/README.md): consequential decisions across all domains.
 
-## Core project documents
+Create active documents under the matching directory from reusable templates when authorized. Missing active documents are not permission to invent requirements. Keep templates unchanged during product specification work, preserve decision history and synchronize active documentation with actual behavior.
 
-Active project specifications are created under `docs/` from the corresponding reusable templates in `docs/templates/`.
-
-| Active document path | Reusable template |
-|---|---|
-| `docs/vision.md` | [Vision](templates/vision.md) |
-| `docs/business.md` | [Business / Domain](templates/business.md) |
-| `docs/functional.md` | [Functional Specification](templates/functional.md) |
-| `docs/architecture.md` | [Architecture](templates/architecture.md) |
-| `docs/roadmap.md` | [Roadmap](templates/roadmap.md) |
-| `docs/data.md` | [Data specification](templates/data.md) |
-
-Active documents may be absent until the project defines its scope. Use the data specification when relevant, including for transient data; add operations specifications only when applicable. Read existing active documents first; do not invent content to fill placeholders. Keep templates unchanged during product specification work. Mark superseded documents explicitly, synchronize documentation with actual behavior and record unresolved decisions.
-
-The shared documentation and templates are in English regardless of the user's interaction language; see [AGENTS.md](../AGENTS.md).
+The shared documentation and templates remain in English; user-facing interaction follows [AGENTS.md](../AGENTS.md).
