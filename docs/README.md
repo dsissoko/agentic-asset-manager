@@ -4,12 +4,13 @@
 - [Decision records](adr/README.md)
 - [Agent acceptance tests](operations/agent-evaluation.md)
 
-## Core project documents (templates)
+## Core project documents
 
 - [Vision](vision.md): purpose, audience and value.
 - [Business / Domain](business.md): concepts, vocabulary and rules.
-- [Functional Specification](functional.md): requirements and user journeys.
-- [Architecture](architecture.md): design, constraints and decisions.
+- [Functional Specification](functional.md): commands and qualification workflow.
+- [Architecture](architecture.md): native agentic harnesses, APM and security.
 - [Roadmap](roadmap.md): outcomes, milestones and priorities.
+- [Data](data.md): catalogs and audit contracts.
 
-These are intentionally empty templates until the project defines its scope. Use the [Data specification](data.md) when relevant, including for transient data; add operations specifications only when applicable. Do not invent content to fill placeholders. Mark superseded documents explicitly. Keep documentation synchronized with actual behavior and record unresolved decisions.
+These documents describe the M2 target, not verified implementation. Keep them synchronized with actual behavior, mark superseded decisions and record unresolved issues.
