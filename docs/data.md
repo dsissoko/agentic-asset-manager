@@ -1,31 +1,20 @@
 # Data
 
-> Template — complete where relevant; persistence is not assumed.
+## Data model
+Three Git-versioned catalogs and per-capability audit reports are the durable records. Prefer simple human-readable files; exact schemas and paths are finalized during catalog implementation.
 
-## Data model and contracts
+| Record | Minimum information |
+|---|---|
+| Capability | Stable ID, type (skill/MCP), name, upstream source and version, audit references, disposition, target compatibility, adaptation reference if relevant. |
+| Source | Stable ID, name, canonical location, source type and provenance notes. |
+| Discovery tool | Stable ID, name, upstream reference, version, supported sources and qualification reference where applicable. |
+| Audit | Capability ID/version, target environment, date, evidence references, provenance/license, static security findings, isolated test results, intrinsic quality, environmental suitability, disposition and limitations. |
 
-Describe entities, identifiers, relationships, schemas, formats, units and invariants.
-
-## Sources, ownership and provenance
-
-Identify inputs, authoritative sources, ownership, licensing and traceability requirements.
-
-## Data classification and lifecycle
-
-Distinguish reference data, initialization and test fixtures, runtime/user data, and derived data. Describe creation, transformation, transport, caching, optional storage, retention and disposal. Mark non-applicable categories explicitly.
-
-## Validation and quality
-
-Define structural and semantic validation, completeness, consistency, duplicate handling, freshness and error handling.
-
-## Initialization, imports and evolution (if applicable)
-
-Define reproducible initialization, versioning, migrations and idempotent imports. Keep test fixtures separate from production data. Specify dry-run, rollback or recovery and verification.
+## Lifecycle and quality
+Use stable identities and deduplicate by upstream identity and capability type. Preserve version history and separate upstream artifacts from local patches/configuration. Record evidence and dates; do not overwrite historical audit conclusions. Reassess affected records when versions, environments or findings change. Validate references and required fields; distinguish unknown values from verified facts.
 
 ## Security and privacy
-
-Define access, sensitivity, minimization, secrets handling, protection in transit and at rest where applicable, and authorization for destructive operations.
+Do not persist secrets, sensitive test data or unnecessary personal information. Sanitize evidence and use least privilege. Test fixtures and transient execution outputs are separate from durable catalog records.
 
 ## Verification
-
-Record acceptance criteria and evidence; distinguish tested behavior from assumptions.
+Catalog schemas, identifiers, paths and validation procedures are deliverables of #16; this document specifies their business contract, not a completed implementation.
