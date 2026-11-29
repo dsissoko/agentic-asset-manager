@@ -4,4 +4,4 @@ Active runtime documentation belongs here: installation, deployment, configurati
 
 ## OpenCode project runtime
 
-- [Interactive session/context recovery prompt](opencode-session-recovery.md): manually guide a user through reviewing legacy `.nodocs/opencode/` data after the launcher moves to `.a2m/opencode/`. The launcher does not run this prompt or migrate legacy data.
+- [Direct SQL migration of OpenCode sessions](opencode-session-recovery.md): project-specific procedure and completion record for migrating historical sessions from `.nodocs/opencode/` to `.a2m/opencode/` with transactional SQL, preserving active/pre-existing target sessions and verifying runtime usability. Includes the remaining completeness reconciliation; do not use session export/import or clean up legacy data without separate authorization.
