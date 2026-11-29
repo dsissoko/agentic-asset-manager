@@ -14,7 +14,7 @@ Three Git-versioned catalogs and per-capability audit reports are the durable re
 Use stable identities and deduplicate by upstream identity and capability type. Preserve version history and separate upstream artifacts from local patches/configuration. Record evidence and dates; do not overwrite historical audit conclusions. Reassess affected records when versions, environments or findings change. Validate references and required fields; distinguish unknown values from verified facts.
 
 ## Security and privacy
-Do not persist secrets, sensitive test data or unnecessary personal information. Sanitize evidence and use least privilege. Test fixtures and transient execution outputs are separate from durable catalog records.
+Do not persist secrets, sensitive test data or unnecessary personal information. Sanitize evidence and use least privilege. Test fixtures and transient execution outputs are separate from durable catalog records. Secret values belong in an approved secret-management service, not Git-versioned catalogs, agent files/context, prompts, installation plans, infrastructure configuration/state where avoidable, logs or audit reports. Durable project artifacts may contain non-sensitive secret references and redacted verification evidence only. Record provider and environment references only when they do not reveal sensitive values or access paths.
 
 ## Verification
 Catalog schemas, identifiers, paths and validation procedures are deliverables of #16; this document specifies their business contract, not a completed implementation.

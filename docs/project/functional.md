@@ -15,7 +15,7 @@ Command syntax is conceptual until mapped to the native primitives of each suppo
 ## Qualification workflow
 1. Inspect documentation, purpose, prerequisites and interfaces.
 2. Verify upstream identity, version, provenance and license.
-3. Conduct static security assessment before installing or running anything.
+3. Conduct static security assessment before installing or running anything; for security capabilities, assess secret-management tools and their developer, agent, provisioning and runtime integrations as described below.
 4. Install only in an authorized isolated test environment with limited privileges and no production secrets.
 5. Perform functional and dynamic checks, recording evidence and limitations.
 6. If needed, propose adaptations, obtain approval, validate changes and retest.
@@ -24,11 +24,20 @@ Command syntax is conceptual until mapped to the native primitives of each suppo
 ## Exceptional scenarios
 If provenance is missing, licensing is unclear, a security finding is unresolved, or isolation is unavailable, stop the affected stage and record the blocker. Do not fabricate evidence or silently expand permissions. Report unsupported harness primitives explicitly.
 
+## Secret configuration and use
+- Treat secret management as a first-class security-tool category, alongside (but distinct from) static analysis and dependency scanning.
+- The desired workflow lets an authorized user work with an agent to configure secrets in a qualified vault/secret-manager service. The same managed source should be usable by operations for infrastructure provisioning (for example Pulumi or a comparable IaC tool) and by the deployed application runtime (for example Dokploy or a comparable platform). These are examples to evaluate, not approved provider or integration choices.
+- Qualify end-to-end support for developer workflows, agent-mediated configuration, provisioning and runtime consumption. Verify provider-specific interfaces, identity/authentication, environment scoping, permissions, auditability, rotation/revocation, and failure behavior; do not assume a shared service is compatible across all three contexts.
+- Agents should prefer creating/updating secret references or invoking a provider's controlled secret-entry flow, rather than receiving plaintext values in model context. Require user approval for sensitive changes and least-privilege, separately scoped identities for developers, agents, provisioning jobs and workloads.
+- Never commit or emit secret values in source, prompts, agent context, generated configuration, IaC plans/state where avoidable, logs, reports or tests. Store only non-sensitive references and verification evidence. If a target integration requires exposing values to an agent or persisting them insecurely, disclose the limitation and do not treat the flow as qualified.
+- Do not mandate one vendor or build a custom vault before existing options and their compatibility have been assessed.
+
 ## Acceptance
 Exercise all six commands on a real capability; verify that outputs reference the catalogs and audits, that evidence supports qualification, and that maintenance detects relevant changes without overwriting local adaptations.
 
 ## Installation and agent design
 - Present scope, dependencies, permissions, destination paths and changes before approval. Support native file placement and MCP configuration, or optional APM where verified; preserve existing configuration and verify results.
+- When an installation or agent workflow needs secrets, configure them through the qualified secret-management workflow above; never place values in agent files, committed configuration or installation reports.
 - Do not require a new agent to install capabilities. Explain the rationale when recommending one; the user decides whether to create or switch to it.
 - Create Agent works from intent alone, using existing capabilities or none. Separate portable mission/instructions from harness-specific metadata; portability is a design goal, not a universal file schema.
 - For advanced configuration in M2, target OpenCode only. Use the installed version's documented agent modes, model settings and permissions for shell/Bash, files, skills, subagents and MCP tools where supported. Default to least privilege, explicitly disclose unsupported restrictions and validate the generated file and effective permissions before activation.

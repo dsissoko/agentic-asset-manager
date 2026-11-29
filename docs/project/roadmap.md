@@ -5,7 +5,7 @@ Delivered in v0.1.0 and v0.1.1: generic documentation, governance, CI, reusable 
 
 ## M2 — Agentic Asset Manager MVP
 1. #14 — Define product specifications: establish scope, domain rules and native harness architecture.
-2. #15 — Bootstrap discovery and security tools: assess existing candidates, including Find Skills, AgentFinder, MCPfinder, SkillsRegistry, Cisco Skill Scanner and NVIDIA SkillSpector. These are previously identified leads, not verified selections; confirm identity, availability, licensing, security and APM compatibility.
+2. #15 — Bootstrap discovery and security tools: assess existing candidates, including Find Skills, AgentFinder, MCPfinder, SkillsRegistry, Cisco Skill Scanner and NVIDIA SkillSpector, plus secret-management services and integrations. These are previously identified leads/examples, not verified selections; confirm identity, availability, licensing, security and compatibility. For secret management, evaluate developer/agent configuration, infrastructure provisioning and deployed runtime use across candidate vaults and tools (for example Bitwarden, Pulumi and Dokploy) without presuming a provider.
 3. #16 — Implement capability catalogs and audit contracts.
 4. #17 — Configure the manager agent and six native commands, including Install and Create Agent.
 5. #18 — Validate the end-to-end MVP with a real capability, native installation, optional APM where supported, independent agent creation and OpenCode permission tests; record evidence and limitations.
