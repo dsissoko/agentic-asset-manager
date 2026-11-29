@@ -31,7 +31,7 @@ if [[ "${1:-}" == '--version' ]]; then
   printf 'opencode v%s\n' "${MOCK_VERSION:-2.2.5}"
   exit 0
 fi
-printf '%s\n' "$*" >>"$MOCK_LOG"
+printf '%s|%s\n' "$*" "${OPENCODE_PASSWORD-}" >>"$MOCK_LOG"
 if [[ "${1:-}" == 'serve' ]]; then
   trap 'exit 0' TERM INT HUP
   while :; do
@@ -97,11 +97,23 @@ output="$(PATH="$TOOLS" OCD_HOME="$runtime" "$SCRIPT" --session test-session 2>&
 contains "$output" 'Server ready; launching the TUI.'
 [[ -d "$runtime/config" && -d "$runtime/data" && -d "$runtime/state" && -d "$runtime/cache" && -d "$runtime/logs" ]] || \
   fail 'project-scoped runtime directories were not created'
-grep -q '^serve --hostname 127.0.0.1 --port 4097$' "$MOCK_LOG" || \
+grep -Fq 'serve --hostname 127.0.0.1 --port 4097|secret' "$MOCK_LOG" || \
   fail 'server was not started on loopback with the selected port'
-grep -q '^--server http://127.0.0.1:4097 --session test-session$' "$MOCK_LOG" || \
+grep -Fq -- '--server http://127.0.0.1:4097 --session test-session|secret' "$MOCK_LOG" || \
   fail 'TUI was not connected to the owned server or arguments were not forwarded'
 [[ ! -e "$runtime/launcher.lock" ]] || fail 'launcher lock was not cleaned up'
+[[ "$output" != *secret* ]] || fail 'default password was printed to the terminal'
 printf 'PASS: mocked server readiness, isolated runtime, TUI forwarding and cleanup\n'
+
+CUSTOM_RUNTIME="$TEST_ROOT/custom-runtime"
+CUSTOM_LOG="$TEST_ROOT/custom-opencode.log"
+MOCK_LOG="$CUSTOM_LOG" output="$(PATH="$TOOLS" OCD_HOME="$CUSTOM_RUNTIME" OCD_PORT=4100 OPENCODE_PASSWORD=caller-provided "$SCRIPT" --session custom-session 2>&1)"
+grep -Fq 'serve --hostname 127.0.0.1 --port 4100|caller-provided' "$CUSTOM_LOG" || \
+  fail 'server did not inherit the caller-provided password'
+grep -Fq -- '--server http://127.0.0.1:4100 --session custom-session|caller-provided' "$CUSTOM_LOG" || \
+  fail 'TUI did not inherit the caller-provided password'
+[[ "$output" != *caller-provided* ]] || fail 'caller-provided password was printed to the terminal'
+[[ ! -e "$CUSTOM_RUNTIME/launcher.lock" ]] || fail 'custom-runtime launcher lock was not cleaned up'
+printf 'PASS: caller-provided password is preserved for server and TUI without display\n'
 
 printf '%s\n' 'All ocd.sh tests passed.'
