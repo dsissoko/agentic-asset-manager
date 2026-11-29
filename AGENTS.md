@@ -1,6 +1,6 @@
 # AGENTS.md — Agent working agreement
 
-Applies to all AI agents and human contributors. Read the current project documentation before acting. Use only relevant tools and procedures; verify availability and permissions. Keep the project independent of any particular agent runtime, language or cloud provider.
+Applies to all AI agents and human contributors. Read the [active documentation index](docs/README.md) and relevant project documents before acting. Distinguish vision, business/domain, functional requirements, architecture and roadmap; do not assume a technology or invent project requirements. Use only relevant tools and procedures; verify availability and permissions. Keep the project independent of any particular agent runtime, language or cloud provider.
 
 ## Authority and continuity
 
