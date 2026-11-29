@@ -18,7 +18,9 @@ Usage: ./ocd.sh [OpenCode arguments...]
 
 Launch this repository with OpenCode v$REQUIRED_OPENCODE_VERSION.
 Optional OCD_HOME and OCD_PORT environment variables override the runtime
-directory and first server port (defaults: .nodocs/opencode and 4097).
+directory and first server port (defaults: .a2m/opencode and 4097).
+Legacy .nodocs/opencode data is left untouched. For user-led recovery guidance,
+see docs/operations/opencode-session-recovery.md; the prompt is not automatic.
 EOF
 }
 
@@ -121,7 +123,7 @@ if [[ ! "$version_output" =~ ^opencode[[:space:]]+v?2[.]2[.]5([[:space:]]|$) ]];
   exit 1
 fi
 
-OCD_HOME="${OCD_HOME:-$SCRIPT_DIR/.nodocs/opencode}"
+OCD_HOME="${OCD_HOME:-$SCRIPT_DIR/.a2m/opencode}"
 case "$OCD_HOME" in
   /*) RUNTIME_DIR="$OCD_HOME" ;;
   *) RUNTIME_DIR="$SCRIPT_DIR/$OCD_HOME" ;;

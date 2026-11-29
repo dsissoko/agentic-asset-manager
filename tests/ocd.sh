@@ -57,6 +57,8 @@ if [[ -e "$LOCAL_ENV" ]]; then
   fail 'real local .env exists; refusing to modify it during tests'
 fi
 git check-ignore -q -- .a2m/config/.env || fail 'local .env is not ignored by Git'
+git check-ignore -q -- .a2m/opencode/ || fail 'A2M OpenCode runtime is not ignored by Git'
+git check-ignore -q -- .nodocs/opencode/ || fail 'legacy OpenCode runtime is not ignored by Git'
 if git check-ignore -q -- .a2m/config/.env.example; then
   fail 'the example env file is incorrectly ignored by Git'
 fi
@@ -119,6 +121,27 @@ grep -Fq -- '--server http://127.0.0.1:4097 --session test-session|secret' "$MOC
 [[ ! -e "$runtime/launcher.lock" ]] || fail 'launcher lock was not cleaned up'
 [[ "$output" != *secret* ]] || fail 'default password was printed to the terminal'
 printf 'PASS: mocked server readiness, isolated runtime, TUI forwarding and cleanup\n'
+
+DEFAULT_REPO="$TEST_ROOT/default-repo"
+mkdir -p "$DEFAULT_REPO/.nodocs/opencode"
+cp "$SCRIPT" "$DEFAULT_REPO/ocd.sh"
+printf 'legacy-session-fixture\n' >"$DEFAULT_REPO/.nodocs/opencode/keep.marker"
+DEFAULT_LOG="$TEST_ROOT/default-opencode.log"
+MOCK_LOG="$DEFAULT_LOG" output="$(PATH="$TOOLS" "$DEFAULT_REPO/ocd.sh" 2>&1)"
+contains "$output" "$DEFAULT_REPO/.a2m/opencode"
+[[ -d "$DEFAULT_REPO/.a2m/opencode/config" ]] || \
+  fail 'default A2M runtime directory was not created'
+[[ "$(cat "$DEFAULT_REPO/.nodocs/opencode/keep.marker")" == 'legacy-session-fixture' ]] || \
+  fail 'legacy runtime data changed during default launch'
+[[ "$output" == *"Project configuration and runtime data: $DEFAULT_REPO/.a2m/opencode"* ]] || \
+  fail 'launcher did not report the new default runtime path'
+printf 'PASS: A2M is the default runtime and legacy Nodocs data remains untouched\n'
+
+help_output="$("$SCRIPT" --help 2>&1)"
+contains "$help_output" '.a2m/opencode'
+contains "$help_output" 'docs/operations/opencode-session-recovery.md'
+contains "$help_output" 'not automatic'
+printf 'PASS: launcher help explains the new path and manual recovery prompt\n'
 
 LOCAL_LOG="$TEST_ROOT/file-opencode.log"
 cat >"$LOCAL_ENV" <<'LOCAL_ENV_CONTENT'
