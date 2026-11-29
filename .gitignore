@@ -1,2 +1,5 @@
 # Per-project OpenCode configuration and runtime state
+/.a2m/opencode/
+/.a2m/config/.env
+# Retained legacy runtime data; never add it to Git during recovery.
 /.nodocs/opencode/
