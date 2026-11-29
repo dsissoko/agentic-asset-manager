@@ -39,12 +39,19 @@ The maintainer reported completing this setup. The ruleset has not been independ
 
 ## 4. Verify Release Please
 
-Under Settings → Actions → General, check whether GitHub Actions may create pull requests (subject to organization policy). The workflow explicitly requests contents, issues and pull-requests write permissions. Verify actual workflow execution in the Actions tab; do not assume that a successful merge proves automation works.
+Under Settings → Actions → General → Workflow permissions, enable Allow GitHub Actions to create and approve pull requests and save (subject to organization policy). The default token permission can remain read-only because the release workflow explicitly requests write permissions; Read and write permissions is an alternative, broader default, not required by this workflow. The workflow explicitly requests contents, issues and pull-requests write permissions. Verify actual workflow execution in the Actions tab; do not assume that a successful merge proves automation works.
 
 Use Conventional Commits, including `feat:` and `fix:` for release-worthy changes. Release Please creates or updates its release PR as appropriate. Review the version and changelog before explicitly approving its merge, which triggers publication through the workflow. Verify the resulting tag, GitHub release and workflow status. Ordinary PR merges are not release approval.
 
 The initial release execution and Actions repository settings remain to be verified. A repository token may not trigger subsequent workflows; assess this if checks are later required on automated release PRs.
 
-## 5. Day-to-day workflow
+## 5. Additional generic settings
+
+- Settings → General → Pull Requests: prefer squash merging and automatically delete head branches after merge.
+- Use Conventional Commit PR titles; configure the generic validation check as required only after verifying its actual status and compatibility with automated release PRs. Release Please may require an explicit title-validation exception for bot-generated PRs or a suitable token to trigger checks.
+- Enable private vulnerability reporting and secret scanning/push protection where supported. Verify actual settings rather than assuming they were applied.
+- Choose issue labels and milestones by project outcomes; milestones do not automatically correspond to SemVer releases.
+
+## 6. Day-to-day workflow
 
 All agents must read AGENTS.md, inspect the current repository state, branch from main, use Conventional Commits, open a PR and report actual checks. Never push directly to main or bypass protection. Only merge or publish releases with explicit approval. Keep documentation and implementation aligned.
