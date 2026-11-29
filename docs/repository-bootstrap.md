@@ -1,0 +1,50 @@
+# Repository bootstrap and governance
+
+This document records the initial setup and the procedure to reproduce it.
+
+## 1. Repository creation
+
+Create the GitHub repository with the MIT license and the default branch `main`. Initialize the repository before creating working branches.
+
+## 2. Agent working agreement and release automation
+
+Create a working branch from `main` and submit a pull request containing:
+
+- `AGENTS.md`: portable agent instructions, authorization boundaries and development workflow.
+- `.github/workflows/release-please.yml`: Release Please workflow on pushes to main and manual dispatch.
+- `release-please-config.json`: manifest configuration, release type simple.
+- `.release-please-manifest.json` and `version.txt`: initial version 0.0.0.
+- `CHANGELOG.md`: release history.
+
+Review and merge the bootstrap PR. For this repository, PR #1 was merged.
+
+## 3. Protect main
+
+In GitHub, open Settings → Rules → Rulesets → New ruleset → New branch ruleset.
+
+| Setting | Value |
+|---|---|
+| Name | Main Protection |
+| Enforcement status | Active |
+| Bypass list | Empty |
+| Target branches | Include default branch (main) |
+| Restrict deletions | Enabled |
+| Require a pull request before merging | Enabled |
+| Required approvals | 0 |
+| Block force pushes | Enabled |
+
+Create the ruleset. Zero required reviews permits a solo maintainer to merge; it does not remove the PR requirement or the agent's obligation to obtain explicit human authorization to merge. Add required CI checks once their workflow and check names are established. Do not enable a blanket restriction on updates that would prevent normal PR merges.
+
+The maintainer reported completing this setup. The ruleset has not been independently inspected through the connector.
+
+## 4. Verify Release Please
+
+Under Settings → Actions → General, check whether GitHub Actions may create pull requests (subject to organization policy). The workflow explicitly requests contents, issues and pull-requests write permissions. Verify actual workflow execution in the Actions tab; do not assume that a successful merge proves automation works.
+
+Use Conventional Commits, including `feat:` and `fix:` for release-worthy changes. Release Please creates or updates its release PR as appropriate. Review the version and changelog before explicitly approving its merge, which triggers publication through the workflow. Verify the resulting tag, GitHub release and workflow status. Ordinary PR merges are not release approval.
+
+The initial release execution and Actions repository settings remain to be verified. A repository token may not trigger subsequent workflows; assess this if checks are later required on automated release PRs.
+
+## 5. Day-to-day workflow
+
+All agents must read AGENTS.md, inspect the current repository state, branch from main, use Conventional Commits, open a PR and report actual checks. Never push directly to main or bypass protection. Only merge or publish releases with explicit approval. Keep documentation and implementation aligned.
