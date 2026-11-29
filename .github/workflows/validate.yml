@@ -2,6 +2,11 @@ name: Generic validation
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
+    # Release metadata is reviewed by the maintainer in the release PR.
+    paths-ignore:
+      - '.release-please-manifest.json'
+      - 'CHANGELOG.md'
+      - 'version.txt'
   workflow_dispatch:
 permissions:
   contents: read
