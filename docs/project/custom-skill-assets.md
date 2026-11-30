@@ -1,6 +1,6 @@
 # Custom Skill Asset Specification
 
-- Status: Skill Creator MVP implemented on the #36 topic branch, awaiting PR review; Skill Finder and source registry remain proposed
+- Status: Skill Creator MVP implemented by merged PR #38; Skill Finder and source registry implementation in progress under #37
 - Related: [functional specification](functional.md), [M2 skill research](m2-skill-assets-research.md), [DR-0003](../dr/0003-custom-skill-assets.md)
 
 ## Purpose and scope
@@ -11,7 +11,7 @@ Specify two focused, reusable A2M skills in the shared Agent Skills directory fo
 2. **Skill Finder** — searches managed skill sources for candidates matching a stated need and reports evidence-backed results.
 3. **Skill Source Registry** — a project-local, user-managed list of Internet resources and the documented interfaces through which the Finder can search them.
 
-These are supporting skill assets and data, not additional A2M manager commands, agents, services or package managers. The Creator MVP is implemented in `.opencode/skills/skill-creator/SKILL.md`, the native project-skill location for the initial OpenCode test target; implementation of the Finder and registry remains follow-up work. The asset is project-local and is not to install globally by default. The skill should work as Markdown instructions without a required language runtime, plugin, provider API or model-evaluation service. Optional host-specific adaptations must be clearly separated and requested or approved. This implementation does not authorize installation, source enablement, external skill execution, or publication.
+These are supporting skill assets and data, not additional A2M manager commands, agents, services or package managers. The Creator MVP is implemented in `.opencode/skills/skill-creator/SKILL.md`. The Finder and user-managed registry are being implemented in `.opencode/skills/skill-finder/SKILL.md` and [skill-source-registry.md](skill-source-registry.md). The assets are project-local and are not to install globally by default. Skills should work as Markdown instructions without a required language runtime, plugin, provider API or model-evaluation service. Optional host-specific adaptations must be clearly separated and requested or approved. Registry membership does not authorize source activation; this implementation does not authorize external skill execution, qualification, installation, or publication.
 
 ## Shared quality and portability contract
 
@@ -61,7 +61,7 @@ The default proposal is a project-local skill directory containing `SKILL.md`. I
 
 ### Purpose and ownership
 
-The registry is the maintained list of public Internet resources from which the Skill Finder is permitted to search. It is separate from the skill results and any installed-skill catalog. A listed source is a user-selected discovery location, not an endorsement, a qualification of its content, or a guarantee that every skill it publishes is indexed. The record format and exact project file path are implementation details for a later authorized change; a simple reviewable project-local Markdown representation is the preferred starting point.
+The registry is the maintained list of public Internet resources from which the Skill Finder may search after explicit user approval and enabling. It is separate from skill results and installed-skill records. A listed source is a candidate discovery location, not an endorsement, qualification, or guarantee that every skill it publishes is indexed. The current reviewable Markdown registry is `docs/project/skill-source-registry.md`; its schema and lifecycle are detailed there and in [DR-0004](../dr/0004-skill-source-registry.md).
 
 ### Minimum source record
 
@@ -71,22 +71,22 @@ Each entry should capture, where known:
 - canonical URL and source kind (for example repository/collection, hosted directory/API, or reference-only documentation);
 - supported discovery method/interface and any required local tool or authentication (never credentials themselves);
 - the skill coverage and material scope limits (for example publisher-only, community, directory-indexed, or not directly searchable);
-- user-controlled status (proposed, enabled, paused, unavailable, or retired) and the date/evidence for the last review;
+- user-controlled status (`proposed`, `enabled`, `paused`, `unavailable`, `retired`, or `reference-only`) and the date/evidence for the last review; enabled entries must also record explicit user approval for the exact query method and scope;
 - applicable terms/license or an explicit unknown, plus operational notes such as rate limits, attribution, privacy or pagination when documented.
 
-An entry with no usable search interface may be kept as a reference lead, but must not be represented as an enabled searchable source. Credentials and secrets are never stored in the registry.
+An entry with no usable search interface may be kept as a `reference-only` lead, but must not be represented as an enabled searchable source. Credentials and secrets are never stored in the registry.
 
 ### Registry lifecycle
 
 - The Finder may propose new sources and summarize why they could help; the user decides whether to add or enable them.
-- The user can review, enable, pause, update or retire source records. Enabling a source or changing its query method requires review when it changes where or how information is sent.
+- The user can review, enable, pause, update or retire source records. Enabling a source or changing its query method requires explicit approval when it changes where or how information is sent; record the approved method and scope with the entry.
 - Search operates only on enabled, applicable entries. Disabled/reference-only entries are not queried.
 - Recheck source availability, interface, scope and terms as part of maintenance before continuing to rely on an entry. Mark unavailable or stale entries rather than silently substituting another source.
 - Registry changes do not modify search results, installed-skill records or a candidate's local adaptations.
 
 ### Initial candidate set
 
-Use the research shortlist in [M2 Skill Creator and Finder Research](m2-skill-assets-research.md#initial-public-skill-source-candidates-for-the-managed-list) as proposed starting entries: skills.sh; Anthropic's skills repository; Vercel's repository (separate from skills.sh); GitHub `awesome-copilot`; and OpenAI skills documentation as reference-only until a public searchable source is verified. None is enabled by default.
+Use the research shortlist in [M2 Skill Creator and Finder Research](m2-skill-assets-research.md#initial-public-skill-source-candidates-for-the-managed-list) as proposed starting entries: skills.sh; Anthropic's skills repository; Vercel's official collection at `vercel-labs/agent-skills`; the separate Vercel CLI/tool repository at `vercel-labs/skills` as reference-only; GitHub `awesome-copilot`; and OpenAI skills documentation as reference-only until a public searchable source is verified. None is enabled by default.
 
 ### Acceptance criteria
 
