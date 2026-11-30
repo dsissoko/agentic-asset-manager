@@ -51,4 +51,4 @@ All six commands accept natural-language intent in the user's preferred language
 - These are reusable project-local assets/data, not additional manager commands. They do not replace `/create-agent` or the manager's capability search, qualification, installation and maintenance workflows.
 - The Skill Finder searches only enabled sources in the registry, reports per-source outcomes and coverage limits, and does not itself qualify, install, enable or execute candidates. New sources require user approval before they are added/enabled or queried.
 - Skill Creator proposes authoring and review; it does not automatically install, publish or globally register outputs. Both skills use the portable `SKILL.md` format as a baseline and have no mandatory runtime-specific dependency.
-- This is a specification; implementation of either skill or the registry and runtime validation are follow-up work.
+- The project-local Skill Creator MVP is implemented in `.opencode/skills/skill-creator/SKILL.md` for initial OpenCode testing; the Finder, source registry, and independent runtime/activation validation remain follow-up work.

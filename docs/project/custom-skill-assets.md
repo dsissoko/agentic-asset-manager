@@ -1,6 +1,6 @@
 # Custom Skill Asset Specification
 
-- Status: proposed; behavior specification only, not implementation or adoption
+- Status: Skill Creator MVP implemented on the #36 topic branch, awaiting PR review; Skill Finder and source registry remain proposed
 - Related: [functional specification](functional.md), [M2 skill research](m2-skill-assets-research.md), [DR-0003](../dr/0003-custom-skill-assets.md)
 
 ## Purpose and scope
@@ -11,7 +11,7 @@ Specify two focused, reusable A2M skills in the shared Agent Skills directory fo
 2. **Skill Finder** — searches managed skill sources for candidates matching a stated need and reports evidence-backed results.
 3. **Skill Source Registry** — a project-local, user-managed list of Internet resources and the documented interfaces through which the Finder can search them.
 
-These are supporting skill assets and data, not additional A2M manager commands, agents, services or package managers. This specification does not authorize installation, source enablement, external skill execution, or implementation of the assets. Their initial placement, when implementation is separately authorized, is project-local; neither skill is to install globally by default. The skills should work as Markdown instructions without a required language runtime, plugin, provider API or model-evaluation service. Optional host-specific adaptations must be clearly separated and requested or approved.
+These are supporting skill assets and data, not additional A2M manager commands, agents, services or package managers. The Creator MVP is implemented in `.opencode/skills/skill-creator/SKILL.md`, the native project-skill location for the initial OpenCode test target; implementation of the Finder and registry remains follow-up work. The asset is project-local and is not to install globally by default. The skill should work as Markdown instructions without a required language runtime, plugin, provider API or model-evaluation service. Optional host-specific adaptations must be clearly separated and requested or approved. This implementation does not authorize installation, source enablement, external skill execution, or publication.
 
 ## Shared quality and portability contract
 
