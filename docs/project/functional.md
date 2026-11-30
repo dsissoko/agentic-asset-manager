@@ -45,3 +45,10 @@ Exercise all six commands on a real capability; verify that outputs reference th
 
 ## Multilingual interaction
 All six commands accept natural-language intent in the user's preferred language. Explanations, recommendations and approval requests follow that language, including mid-session changes. Shared project artifacts remain English. Generated agents use English technical definitions by default and configurable interaction language. Preserve native syntax, identifiers and tool arguments. Validate equivalent English, French and Japanese requests in #18; record model and harness limitations.
+
+## Supporting skill assets and source registry
+- A2M specifies two supporting skills: Skill Creator for authoring/reviewing reusable skills, and Skill Finder for discovering and presenting existing skill candidates. The Finder uses a separate, project-local, user-managed registry of Internet sources where skills may be found. Detailed behavior and acceptance criteria are in [custom-skill-assets.md](custom-skill-assets.md).
+- These are reusable project-local assets/data, not additional manager commands. They do not replace `/create-agent` or the manager's capability search, qualification, installation and maintenance workflows.
+- The Skill Finder searches only enabled sources in the registry, reports per-source outcomes and coverage limits, and does not itself qualify, install, enable or execute candidates. New sources require user approval before they are added/enabled or queried.
+- Skill Creator proposes authoring and review; it does not automatically install, publish or globally register outputs. Both skills use the portable `SKILL.md` format as a baseline and have no mandatory runtime-specific dependency.
+- This is a specification; implementation of either skill or the registry and runtime validation are follow-up work.

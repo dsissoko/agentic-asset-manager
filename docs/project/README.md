@@ -4,4 +4,5 @@ Active product specifications belong here. Initialize documents from [project te
 
 ## M2 research
 
-- [M2 candidate research — lightweight conversational asset catalogs](m2-candidate-first-pass.md): exploratory assessment of a conversational skill orchestrating separate Markdown source and installed-asset catalogs, with connector coverage by asset type; no candidate is qualified or selected.
+- [M2 skill creator, finder and sources research](m2-skill-assets-research.md): focused first-pass review of existing skill-authoring/discovery aids, common skill formats, and proposed Internet skill sources for a user-managed registry; no candidate was adopted, installed or run.
+- [Custom skill asset specification](custom-skill-assets.md): proposed contracts and acceptance criteria for separate portable A2M Skill Creator and Skill Finder assets plus their project-local source registry; implementation is deferred.
