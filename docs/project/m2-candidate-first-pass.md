@@ -29,6 +29,33 @@ Organize the #15 candidate list by the asset lifecycle and its security controls
 4. **Security and audit:** skills/tools for source review, capability scanning, dependency analysis, secret-leak detection and isolated tests. These provide evidence, not automatic approval.
 5. **Secret management:** services and integrations that control secret creation/entry, storage, scoped access, provisioning, rotation/revocation and runtime consumption. This is broader than secret-leak scanning and must be evaluated across the relevant lifecycle.
 
+## Candidate coverage, user journeys and selection signals
+
+This is a proposed framing for the exploratory work in #15, not an approved change to the active product specification. Research should consider solutions for four agentic asset categories: **skills; agents defined in Markdown files; MCP servers; and non-MCP tools**, such as command-line tools. A candidate may support more than one category or lifecycle operation; record its actual coverage rather than infer it from packaging or protocol.
+
+### Journeys to evaluate
+
+- **Primary capability-management journey:** **Search → Qualify → Install → Maintain**. Search discovers candidates; Qualify gathers evidence about provenance, license, security and fit; Install uses an approved, qualified candidate in a target environment; Maintain tracks upstream changes, risks and local adaptations and triggers requalification when evidence is stale.
+- **Browse:** browse the managed catalog of selected, qualified and maintained capabilities. It helps users choose among capabilities already admitted to that catalog, for example before Install; it is not a second way to search unqualified external candidates.
+- **Create Agent:** create an agent definition from a stated need. This is an agent-focused secondary journey and can be independent of installing a capability.
+- **Ship:** package and redistribute a qualified capability or bundle, for example through an APM or a JavaScript package manager. Evaluate package integrity, pinned versions, provenance, dependency/license obligations and secret-free contents; redistribution rights must be checked for every included component.
+
+These journeys are a research lens for assessing available solutions and gaps. They do not add new product commands or authorize general creation of skills, MCP servers or non-MCP tools. Ship is distinct from Install: installation targets an environment, while shipping creates a distributable package.
+
+### Candidate-selection signals
+
+Use these as transparent, evidence-backed signals to prioritize candidates for qualification, not as a security score or substitutes for the qualification gates below. Record unknowns rather than guessing. No numeric weighting or cutoff has been agreed.
+
+1. **Open source and licensing:** prefer open-source components when otherwise comparable. Identify precisely which code is open source, its license and scope, and separate it from hosted services, proprietary features, rulesets, support and commercial plans. Source-available is not equivalent to open source.
+2. **Popularity and adoption:** consider relevant evidence such as users, downloads, installations, dependents, contributions or community activity, with the metric, source and observation date. Popularity is contextual evidence of adoption, not proof of quality, safety or maintenance.
+3. **Publisher authority and provenance:** identify the canonical source, publisher, maintainers and relationship to a recognized organization or project. An official Vercel, NVIDIA or Anthropic publication may be a useful provenance signal relative to an individual submission, but does not by itself qualify a candidate or make it preferable for every use.
+4. **Simplicity:** assess installation, configuration and maintenance effort. A small number of files can be one observable simplicity signal, but is not a proxy for security, completeness or maintainability.
+5. **Category and journey coverage:** record which of the four asset types and which operations (Search, Qualify, Install, Maintain, Browse, Create Agent or Ship) the solution actually supports, including target harnesses, dependencies and operational constraints.
+6. **MCP tenant isolation:** for MCP servers, assess whether a shared server can serve multiple clients securely and independently. Examine per-client authentication and authorization, isolation of data/state/context, credential separation, concurrency and cross-tenant leakage. If shared multi-tenancy is not supported, record whether separate isolated instances are a viable alternative. Verify behavior; a multi-tenant claim alone is insufficient.
+7. **Outsider path:** allow a low-popularity or new project to enter the candidate set when there is a clear, documented reason it may be valuable—for example a novel capability, strong technical fit, or useful support for an underserved asset type. Label it an exploratory lead, record the rationale and uncertainties, and apply the same provenance, license, security and compatibility qualification gates before selection or use.
+
+Selection signals can help order research, but admission to the managed catalog still requires an evidence-backed disposition for a specific version and target environment. A favorable publisher or popularity signal must not override unresolved security, license, provenance, isolation or compatibility blockers.
+
 The active domain and data specifications currently define a capability/catalog type as **skill or MCP server** (`business.md` and `data.md`). That omits agents and non-MCP tools from the capability record and does not yet define records for reusable discovery, management or assessment mechanisms beyond a discovery-tool catalog. This research does not silently change that contract: deciding whether agents and other tools need capability records, and how to represent reusable lifecycle/security tools, remains open for the catalog/schema work in #16 or an approved specification change. Classify each candidate by the role being evaluated, and note secondary roles explicitly; an MCP transport or skill packaging does not by itself determine whether something is a discovery, creation, management or audit candidate.
 
 ## Candidate inventory
