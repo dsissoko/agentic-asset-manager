@@ -1,5 +1,7 @@
 # M2 Skill Creator and Finder Research
 
+> Historical research scoped to skills. The integrated #37/#16 delivery expands discovery and management to agents, MCP servers and tools and uses the shared two-catalog model. This document is not the current cross-type source inventory or an authorization record.
+
 - Date: 2026-11-30
 - Status: focused first-pass research and proposed specifications; no third-party skill adopted or run
 - Scope: skill-authoring aids, skill-discovery aids, common skill formats and public skill sources to manage, plus proposed A2M `skill-creator` / `skill-finder` assets and a project-local source registry
