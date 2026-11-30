@@ -10,7 +10,7 @@ APM (Agent Package Manager) is an optional unification layer for packaging, depe
 - APM (optional): portable dependency management and reproducible installation, subject to verified target support.
 - Manager agent: domain instructions and coordination of Search, Browse, Qualify, Install, Create Agent and Maintain.
 - Existing skills and MCP servers: discovery, inspection, security analysis and testing.
-- A2M Skill Creator and Skill Finder: separate project-local Markdown skill assets for skill authoring/review and skill discovery/presentation, with the Finder using a separate user-managed project-local registry of skill-source URLs and query interfaces; none is a new manager command or mandatory runtime service.
+- A2M Skill Creator, Capability Finder, and type-specific managers: project-local Markdown skills for authoring, cross-type discovery, and management of agent, MCP, skill and tool assets; they use one shared source catalog and one managed-asset catalog. These are not additional manager commands or mandatory runtime services.
 - Git-versioned catalogs and audit reports: durable domain records.
 - Isolated test environment: controlled execution of candidates after static review.
 

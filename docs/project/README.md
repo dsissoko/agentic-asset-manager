@@ -4,5 +4,10 @@ Active product specifications belong here. Initialize documents from [project te
 
 ## M2 research
 
-- [M2 skill creator, finder and sources research](m2-skill-assets-research.md): focused first-pass review of existing skill-authoring/discovery aids, common skill formats, and proposed Internet skill sources for a user-managed registry; no candidate was adopted, installed or run.
-- [Custom skill asset specification](custom-skill-assets.md): contract for the project-local OpenCode Skill Creator MVP and proposed Skill Finder/source registry; Finder implementation is deferred.
+- [M2 skill creator, finder and sources research](m2-skill-assets-research.md): historical first-pass research on skill-authoring/discovery aids and candidate sources; not a complete cross-type source catalog.
+- [Custom skill asset specification](custom-skill-assets.md): shared contract for the project-local OpenCode Skill Creator, capability Finder and catalog model.
+- [Capability source catalog](capability-source-catalog.md): one project-local, user-managed, sectioned catalog for skills, agents, MCP servers and related tools; approvals are type/purpose/method scoped.
+- [Capability Finder specification](capability-finder.md): cross-type discovery, transient results, classification and bounded handoff; includes the source-catalog format.
+- [Managed-Asset Catalog specification](managed-asset-catalog.md): shared fields, lifecycle and type-specific sections for managed assets and audit evidence.
+- [Managed-Asset Catalog](managed-assets.md): initialized human-readable catalog; no third-party candidate assets are seeded.
+- [Capability Finder validation](skill-finder-registry-validation.md): scenario evidence and limitations for the Finder and catalog work in #37.
