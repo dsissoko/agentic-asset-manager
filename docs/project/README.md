@@ -4,4 +4,4 @@ Active product specifications belong here. Initialize documents from [project te
 
 ## M2 research
 
-- [M2 candidate research — asset lifecycle and first pass](m2-candidate-first-pass.md): exploratory comparison of source coverage, discovery, qualification, installation, adaptations and resynchronization, plus the issue #15 candidate inventory; no candidate is qualified or selected.
+- [M2 candidate research — asset lifecycle and first pass](m2-candidate-first-pass.md): exploratory comparison of conversational asset management, separate source and installed-asset catalogs, source coverage, qualification, installation, adaptations and resynchronization, plus the issue #15 candidate inventory; no candidate is qualified or selected.
