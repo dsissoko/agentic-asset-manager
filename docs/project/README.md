@@ -4,4 +4,4 @@ Active product specifications belong here. Initialize documents from [project te
 
 ## M2 research
 
-- [M2 candidate research — first pass](m2-candidate-first-pass.md): non-exhaustive inventory for issue #15; candidates are leads, not qualified or selected tools.
+- [M2 candidate research — asset lifecycle and first pass](m2-candidate-first-pass.md): exploratory comparison of source coverage, discovery, qualification, installation, adaptations and resynchronization, plus the issue #15 candidate inventory; no candidate is qualified or selected.
