@@ -1,5 +1,5 @@
 ---
-name: skill-finder
+name: capability-finder
 description: Discover and compare agentic capability candidates (agents, skills, MCP servers, and tools) using approved sources in the shared project catalog; classify results and hand them off without managing them.
 ---
 

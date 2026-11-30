@@ -1,10 +1,10 @@
 # Capability Finder and Catalog Validation
 
 - Date: 2026-11-30
-- Skill: [`.opencode/skills/skill-finder/SKILL.md`](../../.opencode/skills/skill-finder/SKILL.md)
+- Skill: [`.opencode/skills/capability-finder/SKILL.md`](../../.opencode/skills/capability-finder/SKILL.md)
 - Source catalog: [`capability-source-catalog.md`](capability-source-catalog.md)
 - Target: OpenCode `v2.2.5`
-- Method: qualitative CLI scenario checks with explicit `@skill-finder` invocation and clearly supplied synthetic catalog/tool-result fixtures. No third-party source was queried for these Finder tests, authenticated, installed, or executed.
+- Method: qualitative CLI scenario checks with explicit invocation under the skill's former name, `@skill-finder`, and clearly supplied synthetic catalog/tool-result fixtures. The skill was subsequently renamed to `capability-finder`; the historical invocation below is retained verbatim. No third-party source was queried for these Finder tests, authenticated, installed, or executed.
 - Limitations: historical scenarios validate only the earlier Finder behavior. The Finder/catalog scope in PR #39 still needs representative behavioral checks for cross-asset classification, type-scoped approval enforcement, managed-catalog persistence/no-write behavior, and bounded handoff. Type-specific manager skills and their validation are deferred to a dependent PR. Live adapters, external API connectivity, automatic routing, and cross-model/runtime compatibility remain unvalidated. The current local structural checks do not establish live source coverage, asset safety or runtime enforcement.
 
 ## Scenarios

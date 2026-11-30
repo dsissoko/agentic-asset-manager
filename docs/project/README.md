@@ -10,4 +10,4 @@ Active product specifications belong here. Initialize documents from [project te
 - [Capability Finder specification](capability-finder.md): cross-type discovery, transient results, classification and bounded handoff; includes the source-catalog format.
 - [Managed-Asset Catalog specification](managed-asset-catalog.md): shared fields, lifecycle and type-specific sections for managed assets and audit evidence.
 - [Managed-Asset Catalog](managed-assets.md): initialized human-readable catalog; no third-party candidate assets are seeded.
-- [Capability Finder validation](skill-finder-registry-validation.md): scenario evidence and limitations for the Finder and catalog work in #37.
+- [Capability Finder validation](capability-finder-validation.md): scenario evidence and limitations for the Finder and catalog work in #37.
