@@ -11,3 +11,4 @@ Active product specifications belong here. Initialize documents from [project te
 - [Managed-Asset Catalog specification](managed-asset-catalog.md): shared fields, lifecycle and type-specific sections for managed assets and audit evidence.
 - [Managed-Asset Catalog](managed-assets.md): initialized human-readable catalog; no third-party candidate assets are seeded.
 - [Capability Finder validation](capability-finder-validation.md): scenario evidence and limitations for the Finder and catalog work in #37.
+- [Capability discovery extension validation](capability-discovery-extension-validation.md): PR #42 validation for the pinned skills.sh CLI adapter and project-local SeeCode addition.

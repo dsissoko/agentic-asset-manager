@@ -5,7 +5,7 @@
 - Source catalog: [`capability-source-catalog.md`](capability-source-catalog.md)
 - Target: OpenCode `v2.2.5`
 - Method: qualitative CLI scenario checks with explicit invocation under the skill's former name, `@skill-finder`, and clearly supplied synthetic catalog/tool-result fixtures. The skill was subsequently renamed to `capability-finder`; the historical invocation below is retained verbatim. No third-party source was queried for these Finder tests, authenticated, installed, or executed.
-- Limitations: historical scenarios validate only the earlier Finder behavior. The Finder/catalog scope in PR #39 still needs representative behavioral checks for cross-asset classification, type-scoped approval enforcement, managed-catalog persistence/no-write behavior, and bounded handoff. The skills.sh CLI adapter in this PR has not been executed as an external query; package/API behavior and live search coverage remain unvalidated. Type-specific manager skills and their validation are deferred to a dependent PR. Other live adapters, automatic routing, and cross-model/runtime compatibility remain unvalidated. The current local structural checks do not establish live source coverage, asset safety or runtime enforcement.
+- Limitations: historical scenarios validate only the earlier Finder behavior. The Finder/catalog scope in PR #39 still needs representative behavioral checks for cross-asset classification, type-scoped approval enforcement, managed-catalog persistence/no-write behavior, and bounded handoff. Type-specific manager skills and their validation are deferred to a dependent PR. Live adapters, external API connectivity, automatic routing, and cross-model/runtime compatibility remain unvalidated. The current local structural checks do not establish live source coverage, asset safety or runtime enforcement.
 
 ## Scenarios
 
@@ -30,13 +30,11 @@
 | Local Markdown links | Local link-target check passed for the changed skill and project Markdown files. |
 | Diff whitespace | `git diff --check` passed after the current alignment edits. |
 | Existing repository checks | `bash -n ocd.sh tests/ocd.sh` and `bash tests/ocd.sh` passed (13 launcher scenarios). These are repository regression checks, not tests of the new skills. |
-| Installed SeeCode integrity | `skills-lock.json` commit and computed hash checked against all 183 installed files; hash matched. A post-inspection smoke command `node .agents/skills/seecode/scripts/seecode.mjs types` returned 45 renderer types. This executed upstream code; it was limited to listing type metadata, but it is not a security audit or functional/rendering test. |
-| skills.sh CLI adapter | Reviewed pinned package metadata and upstream search/telemetry implementation; confirmed the approved command pins version 1.9.1, disables CLI telemetry, leaves `SKILLS_API_URL` unset, and keeps npx's confirmation prompt. No npx package download or live skills.sh query was performed. |
 | External side effects | The Finder fixture tests did not query third-party sources or install/execute candidates. A separate user-authorized test session performed read-only browsing of three skills collections; its approval does not extend to MCP/tool discovery or any installation/execution. |
 
 ## Limitations and follow-up
 
-- Existing repository/tree approvals remain limited to their recorded skills-search purposes and do not authorize MCP/tool search. The separately approved skills.sh adapter has not yet been exercised by a live query.
+- Existing source approvals are limited to public repository/tree browsing for a particular skills-search purpose; they do not authorize MCP/tool search. `skills.sh` remains proposed because the documented API method was not separately approved.
 - The revised Finder behaviors (four-way type classification, targeted handoff, source-scope enforcement, and explicit persistence/no-persistence) still require representative checks before merge. The managed-asset catalog is now initialized with a schema, but per-type fixture validation, cross-catalog record/audit references, and behavioral persistence checks remain outstanding.
 - Agent, MCP and related-tool sources are now documented as proposed/reference-only; none is enabled. Any external query used in later behavioral testing needs approval for its precise asset type, source, method and scope; the existing skills-only approvals do not cover MCP/tool discovery.
 
