@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "seecode": {
+      "source": "Aryanutkarsh/SeeCode",
+      "commit": "99252b42731e049fc1bbe093c4e508450750b0c7",
+      "sourceType": "github",
+      "skillPath": "skills/seecode/SKILL.md",
+      "computedHash": "89fc704a18c3738cbb018abee62643573fc37deb63a24292b7b77ab868f62242"
+    }
+  }
+}

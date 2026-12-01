@@ -108,7 +108,7 @@ Clarify the intended outcome, relevant domain, desired asset types (agent, skill
 ### Workflow
 
 1. Translate the user's need into a focused query and useful synonyms; keep the original request visible in the result rationale.
-2. Identify applicable enabled registry entries and their documented search methods. Search them without exceeding their stated access or rate limits. Do not install a CLI, authenticate, enable a source, or execute candidate content as an implicit part of search.
+2. Identify applicable enabled registry entries and their documented search methods. Search them without exceeding their stated access or rate limits. Do not install a CLI, authenticate, enable a source, or execute candidate content as an implicit part of search. The only CLI execution exception is the exact user-approved, pinned skills.sh `find` adapter in the Capability Finder specification/source catalog; its npx download/execute risk and telemetry controls are recorded there. It does not authorize installing the bundled finder skill or any search result.
 3. Report per-source outcome: queried, partially queried, unavailable, unsupported, skipped, or failed. Include pagination/referrals only when actually followed. State that results reflect the queried interfaces, not all assets on the Internet or necessarily all entries in a source.
 4. When useful sources are absent, stale or not searchable, propose a registry change and explain the needed interface and scope. Wait for user approval before adding/enabling or querying a new source.
 5. Deduplicate apparent copies when evidence supports it; preserve distinct source links and revisions when identity is uncertain.
