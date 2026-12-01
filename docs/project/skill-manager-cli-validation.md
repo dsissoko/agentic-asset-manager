@@ -15,7 +15,7 @@
 | Remove one skill | Explicitly pass approved target(s) to `remove --agent`; absent that selector, CLI removal can affect all supported target locations in the chosen scope. Require A2M approval even if CLI is running interactively. |
 | CLI incompatible or scope cannot be represented | Do not approximate silently; stop and offer separately approved native/manual handling. |
 | CLI lock and A2M record disagree or lock entry is present without operation evidence | Preserve both; record observed lock status and discrepancy. Do not infer CLI installation/management, provenance qualification or audit from lock presence. |
-| SeeCode project-vendored support skill | Keep separate from user-managed installations and do not claim the CLI was its installer without evidence. |
+| SeeCode project-integrated skill | Track it in the A2M catalog with one concise comment covering A2M management, the unknown initial installer and current state; do not claim the CLI installed it without evidence. |
 | CLI version or behavior changes | Re-review package metadata, Node requirement, command docs/source, target fan-out, prompt behavior, environment controls and side effects before updating the pinned adapter. |
 
 ## Source review evidence
@@ -28,7 +28,7 @@
 | Agent-mode prompt behavior | Reviewed `src/remove.ts`: when an agent is detected, remove enables non-interactive mode. CLI confirmations therefore do not guarantee a user approval step. A2M authorization must precede command execution. |
 | Telemetry and package controls | The already-reviewed pinned CLI sources indicate `DO_NOT_TRACK=1` disables telemetry and skills.sh security-audit requests. The procedure keeps `SKILLS_API_URL` unset and npx confirmation enabled. This is source review, not a live telemetry/network test. |
 | Lock/catalog boundary | Reviewed command docs describe `skills-lock.json` as CLI state, with statuses including tracked, modified, untracked and missing. A2M records references/status only and retains its own inventory and lifecycle evidence. |
-| SeeCode provenance | Existing lock pins upstream commit/hash; historical records do not prove the CLI performed original project vendoring. The A2M catalog labels SeeCode a project-integrated support skill, not a verified CLI-managed user install. |
+| SeeCode provenance | Existing lock pins upstream commit/hash; historical records do not prove the CLI performed original project installation. The A2M catalog tracks it as a project-integrated skill and records the method/state caveat in one comment. |
 
 ## Validation not performed
 

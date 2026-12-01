@@ -25,7 +25,7 @@ For the reviewed adapter, pin `skills@1.9.1`, require Node.js >=22.20.0, use `DO
 
 Each modifying operation requires separate explicit approval after presenting source/ref, selected skill, exact project/global scope and targets, affected paths, command, lock/catalog effects, authentication/network behavior and rollback. Global or multi-target scope is not categorically prohibited, but must be explicitly requested/approved and recorded. Do not rely on the CLI's confirmation prompts: they may be skipped in an agent. In particular, inspect the multi-target effects of `update <name> --project` and explicitly name targets with `remove --agent <target>`; use native/manual handling if the CLI cannot honor the approved scope.
 
-`skills-lock.json` is owned by the CLI and records CLI-specific source/revision/content-integrity state. It is not the A2M catalog, qualification or audit evidence. An entry's presence alone does not prove that the CLI performed an operation or currently manages the files. A2M records a lockfile path/key/status reference and the management method only when supported by observed evidence and approved lifecycle actions. Track vendored project support assets such as SeeCode distinctly from user capability installations; do not infer their installer from a lock entry.
+`skills-lock.json` is owned by the CLI and records CLI-specific source/revision/content-integrity state. It is not the A2M catalog, qualification or audit evidence. An entry's presence alone does not prove that the CLI performed an operation or currently manages the files. A2M records a lockfile path/key/status reference and the management method only when supported by observed evidence and approved lifecycle actions. Track project-integrated skills such as SeeCode in A2M; a concise catalog comment may state A2M ownership, unknown initial installer and current state together without inferring that installer from the lock entry.
 
 ## Rationale
 
@@ -37,7 +37,7 @@ This uses existing CLI capabilities where compatible without coupling A2M's doma
 - Changes to CLI version, command behavior, target support, environment controls or side effects require review before updating the adapter specification.
 - Catalog schema version 2 adds management-method, approved target/scope and optional CLI lock references; it does not duplicate the lockfile.
 - This decision authorizes no live installation, update, removal, candidate execution or source-catalog query beyond existing approvals.
-- SeeCode remains a project-integrated support skill with uncertain original installer provenance, not a proven CLI-managed user installation.
+- SeeCode is tracked as a project-integrated skill; its comment records its current state and uncertain original installer provenance without labeling it CLI-installed.
 
 ## Supersedes / superseded by
 

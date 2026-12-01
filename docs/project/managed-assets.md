@@ -24,17 +24,14 @@ No managed MCP server assets are initialized.
 
 ## Skills
 
-No user-managed skill installations are initialized. Project-local support skills and vendored dependencies are tracked separately from user capability installations and are not thereby qualified for use.
-
-### Project-integrated support skills (not user capability installations)
+### Project-integrated skills
 
 - **A2M ID:** `skill-seecode`
 - **Name / purpose:** SeeCode; project-local diagram authoring/rendering support.
 - **Upstream identity:** `Aryanutkarsh/SeeCode`, `skills/seecode/SKILL.md`, commit `99252b42731e049fc1bbe093c4e508450750b0c7`.
-- **Project path:** `.agents/skills/seecode/`; upstream content hash recorded in `skills-lock.json` at `skills.seecode`.
-- **Management method:** vendored project dependency; the lock entry is CLI-compatible, but available evidence does not establish that Vercel `skills` CLI performed the original installation or currently manages its lifecycle. Do not label it `vercel-skills-cli` managed until that is verified and approved.
-- **A2M disposition:** `under-review`; hash consistency was checked, but this is not a comprehensive security or functional qualification. See [DR-0008](../dr/0008-add-pinned-seecode-skill.md) and [extension validation](capability-discovery-extension-validation.md).
-- **Scope / targets:** project-local OpenCode discovery under `.agents/skills/`; no global installation recorded.
+- **Project path:** `.agents/skills/seecode/`; lock reference: `skills-lock.json` → `skills.seecode`.
+- **Comment:** Tracked by the A2M Skill Manager as a project-integrated skill; present at the project path and its locked hash was checked. The initial installation method is not established, so this record does not claim that the Vercel CLI installed it. State: `installed/configured`, but not security-qualified; the available checks are limited. See [DR-0008](../dr/0008-add-pinned-seecode-skill.md) and [extension validation](capability-discovery-extension-validation.md).
+- **Scope / targets:** project-local OpenCode discovery; no global installation recorded.
 
 ## Tools
 
@@ -42,5 +39,5 @@ No managed binary, CLI, plugin or scanner assets are initialized.
 
 ## Change history
 
-- 2026-12-01 — version 2 adds explicit management-method, project/global-scope and optional CLI-lock references for managed skills; distinguishes the project-vendored SeeCode support skill from user-managed installations.
+- 2026-12-01 — version 2 adds explicit management-method, project/global-scope and optional CLI-lock references for managed skills; records SeeCode as a project-integrated skill with its installation-method and qualification caveats in one comment.
 - 2026-11-30 — initialized the empty type-sectioned managed-asset catalog. No Finder result was persisted and no asset was adopted or qualified by this initialization.

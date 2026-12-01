@@ -17,7 +17,7 @@ The user selected SeeCode as a useful visual-authoring capability and requested 
 
 ## Decision
 
-Include the upstream SeeCode skill in the project at `.agents/skills/seecode/`, retaining upstream identity and files, under the MIT license. Track the source commit and computed content hash in `skills-lock.json`; do not make unreviewed local adaptations. Treat this as a project-local support skill, not a managed user asset and not a security qualification.
+Include the upstream SeeCode skill in the project at `.agents/skills/seecode/`, retaining upstream identity and files, under the MIT license. Track the source commit and computed content hash in `skills-lock.json`; do not make unreviewed local adaptations. Track it in the A2M managed-asset catalog as a project-integrated skill. This management status does not constitute a security qualification.
 
 Use is separate from inclusion. Renderer/configuration commands can read project files, write generated outputs or settings, invoke locally installed browser/ffmpeg tools, and make network requests for brand pages or Google Fonts, depending on the command and settings. Do not publish or expose the renderer as a network service. Review the commands and their effects before first use; use settings that avoid remote font loads where that matters.
 
@@ -28,7 +28,7 @@ The visual-authoring capability fits project needs and its upstream repository p
 ## Consequences
 
 - The installed upstream tree and license are committed at `.agents/skills/seecode/`; `skills-lock.json` records the exact commit/hash.
-- The lock entry establishes recorded source/ref/hash only; it does not establish which installer performed the original vendoring or whether the Vercel CLI currently manages lifecycle operations. A2M records SeeCode as a project-integrated support skill, not as a verified CLI-managed user installation.
+- SeeCode is tracked in `managed-assets.md` as a project-integrated skill managed by the A2M Skill Manager. The lock entry establishes recorded source/ref/hash only; it does not establish which tool performed the original installation. The catalog comment records its installed state, unknown initial method and qualification limits together.
 - Updates are explicit reviewable changes to the lock and installed files; the skill is not automatically updated in the project.
 - The source's behavior is scoped to agent-invoked commands; avoid unattended calls on untrusted paths or exposure as a service.
 - HOL's previously observed report of medium findings and an incomplete scan is attributed third-party context only, not an A2M assessment. The implementation has not received a comprehensive security audit in this decision.
