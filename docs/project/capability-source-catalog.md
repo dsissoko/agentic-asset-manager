@@ -65,16 +65,18 @@ This catalog is deliberately human-readable Markdown. Keep stable IDs unique. Re
 ### `vercel-skills-cli`
 
 - **Name:** Vercel `skills` CLI repository and bundled `find-skills` aid
-- **Entry role:** discovery interface/tool reference
+- **Entry role:** discovery interface/tool reference and Skill Manager operation-adapter reference; not a candidate catalog
 - **Canonical location:** <https://github.com/vercel-labs/skills>; finder example: <https://github.com/vercel-labs/skills/tree/main/skills/find-skills>
 - **Kind:** tool repository / reference lead, not a general skills catalog
-- **Supported asset types:** skill discovery tooling (reference-only; not an approved A2M query method)
+- **Supported asset types:** skill discovery tooling and optional management operations for compatible skills (reference-only as a candidate-search source)
 - **Documented query method:** for skills.sh candidate discovery, use only the separately recorded `skills-sh` CLI adapter above. This CLI repository remains an implementation reference, not an independent candidate-search source. Do not use the bundled `find-skills` instructions as A2M policy or install that skill.
 - **Coverage and limits:** the repository is the `npx skills` tool; `skills.sh` is a distinct directory/API and `vercel-labs/agent-skills` is a distinct content collection. The bundled finder may direct users to those tools/sources but its installation/popularity recommendations are not A2M policy.
 - **Status:** `reference-only`
 - **User approval evidence:** Not applicable as a candidate catalog; the user separately approved the skills.sh search method, not querying this repository as a candidate source.
-- **Last reviewed / evidence:** 2026-12-01; repository README, CLI reference, package metadata, search implementation and bundled finder path inspected.
-- **Terms, access, operations:** repository README declares MIT for the CLI project; this does not establish terms for third-party skills found through it. Do not execute or install.
+- **Last reviewed / evidence:** 2026-12-01; repository README, CLI reference, package metadata, search implementation and bundled finder path inspected. The reviewed CLI release is `skills@1.9.1` (npm package metadata; Node.js >=22.20.0).
+- **Terms, access, operations:** repository README declares MIT for the CLI project; this does not establish terms for third-party skills found through it. The package may be invoked as an optional Skill Manager adapter only under the operation-specific safeguards in `skill-manager.md`; this reference-only source record itself does not authorize candidate queries or installation.
+
+The `reference-only` status means this CLI repository is not queried as a candidate catalog. Its separately approved use as an optional skill-management adapter is governed by [Skill Manager specification](skill-manager.md) and does not change source-search authorization. Do not use CLI operations to discover, install or manage non-skill asset types.
 
 ### `github-awesome-copilot`
 

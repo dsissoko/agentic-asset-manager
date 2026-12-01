@@ -1,7 +1,7 @@
 # Managed Assets
 
-- Catalog version: 1
-- Last reviewed: 2026-11-30
+- Catalog version: 2
+- Last reviewed: 2026-12-01
 - Owner: A2M maintainers; user authorization is required for lifecycle and configuration changes
 - Purpose: durable records for assets explicitly tracked or managed by A2M. This catalog is not a search-result log or endorsement list.
 - Schema: [Managed-Asset Catalog Specification](managed-asset-catalog.md)
@@ -24,7 +24,14 @@ No managed MCP server assets are initialized.
 
 ## Skills
 
-No third-party managed skill assets are initialized. Project-local A2M support skills are source-controlled implementation assets and are not thereby qualified for installation as user capabilities.
+### Project-integrated skills
+
+- **A2M ID:** `skill-seecode`
+- **Name / purpose:** SeeCode; project-local diagram authoring/rendering support.
+- **Upstream identity:** `Aryanutkarsh/SeeCode`, `skills/seecode/SKILL.md`, commit `99252b42731e049fc1bbe093c4e508450750b0c7`.
+- **Project path:** `.agents/skills/seecode/`; lock reference: `skills-lock.json` → `skills.seecode`.
+- **Comment:** Tracked by the A2M Skill Manager as a project-integrated skill; present at the project path and its locked hash was checked. The initial installation method is not established, so this record does not claim that the Vercel CLI installed it. State: `installed/configured`, but not security-qualified; the available checks are limited. See [DR-0008](../dr/0008-add-pinned-seecode-skill.md) and [extension validation](capability-discovery-extension-validation.md).
+- **Scope / targets:** project-local OpenCode discovery; no global installation recorded.
 
 ## Tools
 
@@ -32,4 +39,5 @@ No managed binary, CLI, plugin or scanner assets are initialized.
 
 ## Change history
 
+- 2026-12-01 — version 2 adds explicit management-method, project/global-scope and optional CLI-lock references for managed skills; records SeeCode as a project-integrated skill with its installation-method and qualification caveats in one comment.
 - 2026-11-30 — initialized the empty type-sectioned managed-asset catalog. No Finder result was persisted and no asset was adopted or qualified by this initialization.

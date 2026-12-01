@@ -1,13 +1,13 @@
 # Data
 
 ## Data model
-For the Finder-to-management lifecycle, maintain two durable catalogs: one shared source catalog and one managed-asset catalog, plus per-capability audit reports as evidence artifacts. Do not create a third persisted search-results catalog. Discovery-interface/tool records relevant to finding assets belong in the shared source catalog; a discovered tool persisted for management belongs in the managed-asset catalog. Prefer simple human-readable files; schemas and paths are specified in coordination between #16 and #37.
+For the Finder-to-management lifecycle, maintain two durable catalogs: one shared source catalog and one managed-asset catalog, plus per-capability audit reports as evidence artifacts. Do not create a third persisted search-results catalog. Discovery-interface/tool records relevant to finding assets belong in the shared source catalog; a discovered tool persisted for management belongs in the managed-asset catalog. Prefer simple human-readable files; schemas and paths are specified in coordination between #16 and #37. Managed-asset catalog version 2 records skill management adapters and target scope; the Vercel CLI lock remains a separate tool-owned artifact referenced from the A2M record.
 
 The capability Finder consults one project-local source catalog at `docs/project/capability-source-catalog.md`, organized by asset/source type. This is separate from the managed-asset catalog at `docs/project/managed-assets.md`. Search results remain conversational by default; persist a result only on explicit request, using the managed-asset schema and a discovered/unqualified disposition. Do not create a third results store. Both catalog contracts are documented in [custom skill assets](custom-skill-assets.md), [managed-asset-catalog.md](managed-asset-catalog.md), and [DR-0004](../dr/0004-skill-source-registry.md).
 
 | Record | Minimum information |
 |---|---|
-| Managed capability asset | Stable ID, type (agent/skill/MCP/tool), name, upstream source and version, audit references, lifecycle disposition including discovered/unqualified before assessment, target compatibility, adaptation reference if relevant. |
+| Managed capability asset | Stable ID, type (agent/skill/MCP/tool), name, upstream source and version, management method/adapter and version when applicable, approved target harness(es)/scope, audit references, lifecycle disposition including discovered/unqualified before assessment, target compatibility, adaptation reference if relevant. CLI-managed skills reference the exact CLI lock key/status without duplicating the lock record. |
 | Shared source-catalog entry | Stable ID, name, entry role, canonical location, supported asset types, documented query method/scope, user-controlled status and approval evidence, review provenance, terms/access notes and coverage limits. |
 | Audit | Managed asset ID/type/version, target environment, date, evidence references, provenance/license, static security findings, isolated test results, intrinsic quality, environmental suitability, disposition and limitations. |
 
