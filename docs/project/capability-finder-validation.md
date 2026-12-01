@@ -34,7 +34,7 @@
 
 ## Limitations and follow-up
 
-- Existing source approvals are limited to public repository/tree browsing for a particular skills-search purpose; they do not authorize MCP/tool search. `skills.sh` remains proposed because the documented API method was not separately approved.
+- Before the 2026-12-01 decision, skill-source approvals were recorded for a specific static-analysis-of-skills search and the skills.sh adapter had its own narrow scope. The user subsequently clarified that ordinary skill searches cover all currently valid skill sources, using public Internet search targeted at each cataloged URL. This does not authorize MCP/tool search, authentication or lifecycle actions.
 - The revised Finder behaviors (four-way type classification, targeted handoff, source-scope enforcement, and explicit persistence/no-persistence) still require representative checks before merge. The managed-asset catalog is now initialized with a schema, but per-type fixture validation, cross-catalog record/audit references, and behavioral persistence checks remain outstanding.
 - Agent, MCP and related-tool sources are now documented as proposed/reference-only; none is enabled. Any external query used in later behavioral testing needs approval for its precise asset type, source, method and scope; the existing skills-only approvals do not cover MCP/tool discovery.
 
