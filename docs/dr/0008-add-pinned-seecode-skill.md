@@ -28,6 +28,7 @@ The visual-authoring capability fits project needs and its upstream repository p
 ## Consequences
 
 - The installed upstream tree and license are committed at `.agents/skills/seecode/`; `skills-lock.json` records the exact commit/hash.
+- The lock entry establishes recorded source/ref/hash only; it does not establish which installer performed the original vendoring or whether the Vercel CLI currently manages lifecycle operations. A2M records SeeCode as a project-integrated support skill, not as a verified CLI-managed user installation.
 - Updates are explicit reviewable changes to the lock and installed files; the skill is not automatically updated in the project.
 - The source's behavior is scoped to agent-invoked commands; avoid unattended calls on untrusted paths or exposure as a service.
 - HOL's previously observed report of medium findings and an incomplete scan is attributed third-party context only, not an A2M assessment. The implementation has not received a comprehensive security audit in this decision.

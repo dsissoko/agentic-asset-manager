@@ -35,7 +35,7 @@ Initial approved test-session searches of Anthropic, Vercel `agent-skills` and G
 5. Classify candidates from primary evidence as `agent`, `MCP server`, `skill`, or `tool` (including binary/plugin/scanner); distinguish product, interface and integration. If a tool implements an MCP interface, classify the underlying asset as a tool and record MCP as its interface unless it is itself a separately identified server asset.
 6. Report each applicable source as `queried`, `partial`, `unavailable`, `unsupported`, `skipped` or `failed`, with observed method, scope and limitations.
 7. Present only evidence-backed candidates with primary links, canonical identity/revision where available, fit rationale, unknowns and attributed claims. Popularity, publisher status and third-party audit results are not A2M qualification.
-8. Offer a bounded handoff to the corresponding Agent Manager, MCP Manager, Skill Manager or Tool Manager with identity, type, provenance, interface, evidence and unknowns. A handoff is a referral only; it does not invoke the manager or authorize an action. If the manager is not available in the current harness, state that.
+8. Offer a bounded handoff to the corresponding Agent Manager, MCP Manager, Skill Manager or Tool Manager with identity, type, provenance, interface, evidence and unknowns; do not dictate an installation adapter from discovery-source identity alone. The Skill Manager may independently select the optional Vercel `skills` CLI adapter if the verified source, skill and target are supported. A handoff is a referral only; it does not invoke the manager or authorize an action. If the manager is not available in the current harness, state that.
 
 ## Results and persistence
 

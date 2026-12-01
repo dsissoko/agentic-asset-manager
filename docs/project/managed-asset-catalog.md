@@ -1,6 +1,6 @@
 # Managed-Asset Catalog Specification
 
-- Status: initial schema and catalog delivered in the #16/#37 integration work; validation pending
+- Status: schema version 2 extends skill records with management-adapter and lock references; validation pending
 - Catalog file: [`managed-assets.md`](managed-assets.md)
 - Related: [general capability specification](custom-skill-assets.md), [source catalog](capability-source-catalog.md), [data contract](data.md)
 
@@ -16,9 +16,12 @@ Each record uses a stable A2M ID and, where available:
 - display name and concise purpose;
 - canonical upstream identity/location and source-catalog entry ID;
 - upstream version, commit/revision, digest or other immutable identifier when available;
+- management method/adapter (`native`, `vercel-skills-cli`, vendored, or another explicitly named method), its version when applicable, and operation evidence;
+- target harness/platform and project/global scope, kept distinct from upstream identity and source;
+- for Vercel CLI-managed skills only, the relative CLI lockfile path, exact lock key and observed CLI lock status (`tracked`, `modified`, `untracked` or `missing`); do not duplicate lock contents;
 - provenance, publisher claim and license/terms status, with unknowns explicit;
 - disposition from the lifecycle below;
-- target harness/platform and compatibility evidence where applicable;
+- target compatibility evidence where applicable;
 - configuration/adaptation references, changed paths and ownership (never secret values);
 - audit/evidence references and review/update dates;
 - permissions, dependencies, data-flow and operational notes relevant to the asset type.
@@ -37,7 +40,9 @@ Record server implementation/version, transport, endpoint or non-sensitive local
 
 ### Skills
 
-Record skill ID/name, upstream repository/path/ref, `SKILL.md` and bundled-file inventory, host/trigger assumptions, dependencies/scripts, local adaptation and target compatibility.
+Record skill ID/name, upstream repository/path/ref, `SKILL.md` and bundled-file inventory, host/trigger assumptions, dependencies/scripts, management method and version, project/global scope, target compatibility and local adaptation. If the Vercel CLI manages it, also reference (do not copy) the exact `skills-lock.json` key and observed status. A matching lock entry alone does not establish that the CLI performed an operation or that A2M qualified the skill. Vendored project support skills must be distinguished from user-managed capability installations.
+
+For a Vercel CLI-managed project skill, the CLI lock is authoritative only for the CLI's own restore/update/content-integrity mechanics. The A2M record remains authoritative for the asset's A2M identity, discovery provenance, target, management-method selection, approvals, disposition, qualification and audit history. Do not reconcile one by silently overwriting the other; record and review discrepancies. The project lock does not by itself represent global installations as project-managed assets.
 
 ### Tools
 
