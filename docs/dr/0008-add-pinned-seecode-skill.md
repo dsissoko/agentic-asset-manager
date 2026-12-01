@@ -36,3 +36,5 @@ The visual-authoring capability fits project needs and its upstream repository p
 ## Supersedes / superseded by
 
 Not applicable.
+
+Validation evidence is recorded in [Capability Discovery Extension Validation](../project/capability-discovery-extension-validation.md).

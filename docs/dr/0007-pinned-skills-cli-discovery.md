@@ -36,3 +36,5 @@ The CLI offers a useful skill-only search experience while preserving A2M's sour
 ## Supersedes / superseded by
 
 Refines the skills.sh method under [DR-0005](0005-activate-capability-discovery-sources.md) and the source catalog. It does not supersede the shared source authorization and lifecycle rules in [DR-0004](0004-skill-source-registry.md).
+
+Validation evidence for the skills.sh adapter and the related SeeCode addition is recorded in [Capability Discovery Extension Validation](../project/capability-discovery-extension-validation.md).
