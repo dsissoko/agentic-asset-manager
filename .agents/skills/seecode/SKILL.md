@@ -4,6 +4,7 @@ description: "Create animated, explorable editorial diagrams in 45 types (archit
 license: MIT
 metadata:
   version: "0.6.5"
+  "opencode/autoinvoke": false
 ---
 
 # SeeCode
