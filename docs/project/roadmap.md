@@ -4,15 +4,21 @@
 Delivered in v0.1.0 and v0.1.1: generic documentation, governance, CI, reusable skills and release automation.
 
 ## M2 — Agentic Asset Manager MVP
-1. #14 — Define product specifications: establish scope, domain rules and native harness architecture.
-2. #15 — Bootstrap discovery and security tools: assess existing candidates, including Find Skills, AgentFinder, MCPfinder, SkillsRegistry, Cisco Skill Scanner and NVIDIA SkillSpector, plus secret-management services and integrations. These are previously identified leads/examples, not verified selections; confirm identity, availability, licensing, security and compatibility. For secret management, evaluate developer/agent configuration, infrastructure provisioning and deployed runtime use across candidate vaults and tools (for example Bitwarden, Pulumi and Dokploy) without presuming a provider.
-3. #16 — Implement capability catalogs and audit contracts.
-4. #17 — Configure the manager agent and six native commands, including Install and Create Agent.
-5. #18 — Validate the end-to-end MVP with a real capability, native installation, optional APM where supported, independent agent creation and OpenCode permission tests; record evidence and limitations.
+1. #48 — Align reference documentation and the root README with the agreed MVP scope and current implementation status.
+2. #16 — Validate the existing managed-asset catalog and evidence workflow with representative fixtures; fix demonstrated defects without repeating catalog implementation or requiring exhaustive audits.
+3. #17 — Deliver the A2M manager agent and six primary-harness command entry points, reusing existing Finder and management skills.
+4. #18 — Validate the integrated six-command MVP in controlled OpenCode scenarios; record evidence, limitations and any safely authorized real-capability test.
 
-Prefer assembly and integration of existing capabilities. Tool selection and actual harness compatibility remain to be verified. Delivery is measured by accepted outcomes, not predetermined release numbers.
+#14 — Define product specifications — is complete and provides the baseline for this sequence.
 
-### Agent creation skill candidates for #15
+## Complementary product work
+- #15 — Assess discovery/review tooling only where the existing Finder, catalogs and management skills show a concrete gap; allow a documented no-addition outcome. This is not a prerequisite for the six-command MVP.
+- #46 — Evaluate and integrate a high-quality diagram workflow for designing, explaining, presenting and challenging project ideas; reuse SeeCode and Visual Diagram before adding capabilities.
+- #47 — Separately assess the future cross-environment secret-management workflow; this feasibility work does not block the six-command MVP.
+
+Prefer assembly and integration of existing capabilities. OpenCode is the primary M2 validation target; do not imply multi-harness parity unless separately evidenced. Asset reviews are proportionate to the risk and intended action, and qualification is not a safety guarantee. Diagram work supports project thinking but does not block basic asset-management workflows. Delivery is measured by accepted outcomes, not predetermined release numbers.
+
+### Agent creation skill research (historical leads; not an M2 dependency)
 - Generic design lead: [Forge agent-creator](https://github.com/jdforsythe/forge/blob/master/skills/agent-creator/SKILL.md); inspect Claude-specific assumptions before treating it as portable.
 - OpenCode lead: [GCS-ZHN opencode-agent-creator](https://github.com/GCS-ZHN/opencode-agents/blob/main/skills/opencode-agent-creator/SKILL.md).
 - Alternative: [tumf opencode-agent-creator](https://github.com/tumf/skills/blob/main/opencode-agent-creator/SKILL.md).

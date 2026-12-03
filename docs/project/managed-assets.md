@@ -10,8 +10,8 @@
 
 - Search results remain in conversation. Add a record only when the user explicitly requests persistence or separately authorizes management.
 - A newly persisted Finder result starts as `discovered/unqualified`. Discovery does not mean trusted, safe, adopted, qualified, installed or enabled.
-- Qualification, configuration, installation, execution, update and removal each require their own applicable approval and evidence.
-- Keep upstream identity/version separate from local configuration/adaptations. Append audit evidence; do not overwrite history.
+- Configuration, installation, execution, update and removal each require applicable approval. Record proportionate evidence for material actions; an exhaustive audit report is not required for every asset.
+- Keep upstream identity/version separate from local configuration/adaptations. Preserve relevant assessment evidence; do not overwrite history silently.
 - Reference sources by ID from [`capability-source-catalog.md`](capability-source-catalog.md); do not duplicate source definitions. Never store credentials or plaintext secrets.
 
 ## Agents
