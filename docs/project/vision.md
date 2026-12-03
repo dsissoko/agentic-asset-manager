@@ -9,9 +9,11 @@ Capabilities are distributed across heterogeneous repositories and registries. F
 Users (including non-technical users), developers and agent operators who need trustworthy, reusable capabilities across agentic harnesses.
 
 ## Value proposition and success criteria
-Provide a consistent workflow from discovery to documented qualification and maintenance, with traceable evidence, reusable catalogs and minimal bespoke development.
+Provide a consistent, proportionate workflow from discovery to practical assessment, organization, installation and maintenance, with enough evidence to explain decisions without implying a universal security certification. Help users design, present, explain and challenge project ideas; clear, pedagogical diagrams are an important means of making assumptions, relationships, workflows and alternatives understandable.
 
 ## Scope and non-goals
-M2 delivers six commands and two durable catalogs for discovery sources and managed assets, plus linked audit evidence. Supporting discovery/management skills are not additional manager commands. The solution uses native agentic harness primitives and optional APM for dependency management and portability. No custom application, API, database or new harness is planned. Qualification reduces risk but is not a guarantee of safety.
+M2 delivers six commands and two durable catalogs for discovery sources and managed assets, plus proportionate assessment evidence where useful. Supporting discovery/management skills are not additional manager commands. The solution uses native agentic harness primitives and optional APM for dependency management and portability. No custom application, API, database or new harness is planned. Assessment reduces uncertainty but is not a guarantee of safety.
+
+Diagram capabilities support project thinking and communication alongside asset discovery and management. A2M should first reuse or compose the existing SeeCode and Visual Diagram skills, and add capability only when a demonstrated gap remains. Diagram creation is not mandatory for every command; rendered output alone does not establish conceptual correctness or pedagogical quality. See [issue #46](https://github.com/dsissoko/agentic-asset-manager/issues/46).
 
 The Manager helps users compose their environment from intent and optionally create specialized business agents, including on demand without new capabilities. It remains separate from the business agents it creates. OpenCode is the first target for advanced agent configuration.

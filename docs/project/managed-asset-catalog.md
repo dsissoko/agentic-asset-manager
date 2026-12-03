@@ -20,10 +20,10 @@ Each record uses a stable A2M ID and, where available:
 - target harness/platform and project/global scope, kept distinct from upstream identity and source;
 - for Vercel CLI-managed skills only, the relative CLI lockfile path, exact lock key and observed CLI lock status (`tracked`, `modified`, `untracked` or `missing`); do not duplicate lock contents;
 - provenance, publisher claim and license/terms status, with unknowns explicit;
-- disposition from the lifecycle below;
+- disposition from the lifecycle below when assigned;
 - target compatibility evidence where applicable;
 - configuration/adaptation references, changed paths and ownership (never secret values);
-- audit/evidence references and review/update dates;
+- concise assessment evidence or optional report references and review/update dates where relevant;
 - permissions, dependencies, data-flow and operational notes relevant to the asset type.
 
 Do not duplicate full source-catalog records, persist transient search output, or store credentials/secrets.
@@ -66,12 +66,12 @@ Transitions are evidence-backed. Do not jump from discovery to qualified or inst
 
 ## Audit and evidence references
 
-Audits are evidence artifacts linked from an asset record, not a third catalog of search results. Each report identifies asset ID/type/version, target environment, date, reviewer/method, provenance/license, files/interfaces inspected, static findings, isolated functional/dynamic tests if authorized, permissions/data-flow, intrinsic quality, environmental suitability, disposition, unresolved issues and coverage limits. Evidence may be stored as per-asset reports under an established audit path; never claim tests not performed.
+Assessment notes are evidence linked from an asset record, not a third catalog of search results. Record enough context to understand the decision: asset identity/version where available, target, date/method, relevant provenance/license, what was inspected or tested, findings, permissions/data flow where relevant, disposition, unknowns and coverage limits. Dynamic tests are conditional on need, authorization and reasonable isolation; do not require a separate report for every asset/version/environment. Evidence may be a concise catalog note or a linked report under an established path. Never claim tests not performed or imply an assessment guarantees safety.
 
 ## Validation, identity and evolution
 
-Validate unique IDs, allowed types/dispositions, required type-specific fields, source-catalog references, audit references and secret-free values. Deduplicate by upstream identity plus type; retain variants when identity is uncertain. Preserve upstream identity separately from local adaptations. Changes to schema or lifecycle require a documented migration/review; never overwrite user configuration or prior audit evidence silently.
+Where practical, check unique IDs, allowed types/dispositions, essential type-specific fields, source-catalog references and obvious secret-like values. Deduplicate by upstream identity plus type; retain variants when identity is uncertain. Preserve upstream identity separately from local adaptations. For format/lifecycle changes, document any migration or review needed; never overwrite user configuration or prior assessment evidence silently. State which guarantees are manual, automated or not yet validated.
 
-## Acceptance checks
+## Minimum validation checks
 
-Validate one fixture per asset type, discovered/unqualified persistence only on explicit request, invalid/duplicate IDs, unresolved source/audit references, unknown values, secret-like fields, version updates, historical audit retention and migration compatibility. Fixtures stay separate from the initialized project catalog.
+For the current Markdown catalog, use representative fixtures or review scenarios to check that the four asset types can be recorded, explicit persistence is marked discovered/unqualified, source references are not silently duplicated, and obvious secret values are not added. Check stable IDs and preserve upstream identity separately from local adaptation. Report unsupported automated validation, migrations, audit retention guarantees, and other uncovered cases as limitations; do not imply they are enforced unless a check demonstrates it. Keep fixtures separate from the initialized project catalog. See issue #16 for the bounded validation iteration.

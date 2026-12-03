@@ -3,17 +3,18 @@
 - Date: 2026-11-29
 - Status: accepted
 - Category: security / architecture / operations
-- Related issues / PRs: [Issue #15](https://github.com/dsissoko/agentic-asset-manager/issues/15), [Issue #27](https://github.com/dsissoko/agentic-asset-manager/issues/27)
+- Related issues / PRs: [Issue #47](https://github.com/dsissoko/agentic-asset-manager/issues/47), [Issue #27](https://github.com/dsissoko/agentic-asset-manager/issues/27)
 
 ## Context
 
-The product needs a safe way for authorized developers and agents to configure
-application secrets and for operations to use those managed secrets during
-infrastructure provisioning and deployed runtime operation. A vault such as
-Bitwarden, an IaC tool such as Pulumi, and an application platform such as
-Dokploy are candidate examples only; no provider or compatibility has been
-selected or verified. Contributor GitHub authentication (including the local
-`GITHUB_TOKEN` onboarding contract) is a separate concern.
+An earlier product direction proposed a workflow for authorized developers and
+agents to configure application secrets and for operations to consume them
+during infrastructure provisioning and deployed runtime operation. Whether and
+how A2M should support that workflow remains under feasibility review in issue
+#47. A vault such as Bitwarden, an IaC tool such as Pulumi, and an application
+platform such as Dokploy are examples only; no provider or compatibility has
+been selected or verified. Contributor GitHub authentication (including the
+local `GITHUB_TOKEN` onboarding contract) is a separate concern.
 
 ## Options considered
 
@@ -24,36 +25,31 @@ selected or verified. Contributor GitHub authentication (including the local
 
 ## Decision
 
-Treat secret management as a first-class security-tool qualification area. The
-desired workflow must be evaluated across authorized developer use, agent-
-mediated configuration, infrastructure provisioning and deployed application
-runtime consumption. Qualify whether one managed source can serve these contexts
-with distinct least-privilege identities and environment scopes. Bitwarden,
-Pulumi, Dokploy and comparable products are examples to investigate, not
-approved choices.
+Treat cross-environment secret management as a future feasibility/design area,
+not a capability already provided by the A2M MVP. Issue #47 evaluates the
+developer/agent, infrastructure-provisioning and deployed-runtime use cases and
+documents a bounded recommendation before any implementation or provider choice.
+Bitwarden, Pulumi, Dokploy and comparable products are examples to investigate,
+not approved choices. This work does not block the six manager commands.
 
-Agents should prefer controlled secret-entry operations and non-secret
-references over receiving plaintext values in model context. Require human
-approval for sensitive changes. Keep values out of Git, prompts, agent context,
-generated artifacts, IaC state/plans where avoidable, logs and audit records.
-Verify auditing, rotation/revocation, failure modes and actual integration
-permissions. Do not build a custom vault before existing options have been
-qualified.
+Until any such integration is separately designed and approved, A2M must keep
+secret values out of Git, prompts, agent context, generated artifacts, logs and
+catalog/evidence records. Use non-secret references where needed and do not
+claim provider compatibility or offer an unverified secret-entry workflow.
 
 ## Rationale
 
-Separating provider selection from the cross-environment outcome avoids
-prematurely binding the product to a vendor while making the developer-to-ops-
-to-runtime lifecycle an explicit qualification requirement. A single service
-may still require different integrations, identities and controls in each
-environment; compatibility must be demonstrated, not assumed.
+Separating feasibility from implementation avoids prematurely binding A2M to a
+vendor or promising a capability that is not implemented. If pursued, a single
+service may still require different integrations, identities and controls in
+each environment; compatibility must be demonstrated, not assumed.
 
 ## Consequences
 
-- Issue #15 must assess secret-management services and integrations in addition
-  to discovery, static security and isolated testing tools.
-- Developer/agent configuration, provisioning and runtime consumption need
-  separate verification and least-privilege review.
+- Issue #47 separately assesses secret-management services and integrations;
+  issue #15 remains focused on discovery/review tooling.
+- Developer/agent configuration, provisioning and runtime consumption remain
+  distinct scenarios to assess if implementation is recommended.
 - Provider choice and integration feasibility remain open until evidence is
   collected.
 - `GITHUB_TOKEN` for contributor GitHub operations remains outside this product
