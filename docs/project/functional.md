@@ -35,7 +35,7 @@ Exercise all six commands in the primary harness using controlled scenarios; inc
 
 ## Diagram-supported project thinking
 - A2M supports people in designing, presenting, explaining and challenging ideas, not only in bootstrapping skills or managing assets. Pedagogical diagrams can make project concepts, assumptions, relationships, flows and alternatives visible for discussion.
-- Reuse and compose the existing SeeCode and Visual Diagram capabilities before proposing another diagram skill or renderer. Assess conceptual modeling and pedagogical review separately from technical rendering.
+- Use the retained `documd-visuals` capability before proposing another diagram skill or renderer. Assess conceptual modeling and pedagogical review separately from technical rendering.
 - When a diagram is useful, ground it in project sources, identify assumptions and uncertainty, and review whether its audience can understand and question the represented idea. Do not invent domain facts or imply that a rendered diagram is correct merely because it renders.
 - Diagrams are optional and are not an output requirement for every command. Issue #46 defines the focused workflow and quality review.
 

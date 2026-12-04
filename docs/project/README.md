@@ -14,7 +14,7 @@ Active product specifications belong here. Initialize documents from [project te
 - [Capability source catalog](capability-source-catalog.md): one project-local, user-managed, sectioned catalog for skills, agents, MCP servers and related tools; approvals are type/purpose/method scoped.
 - [Capability Finder specification](capability-finder.md): cross-type discovery, transient results, classification and bounded handoff; includes the source-catalog format.
 - [Managed-Asset Catalog specification](managed-asset-catalog.md): shared fields, lifecycle and type-specific sections for managed assets and audit evidence.
-- [Managed-Asset Catalog](managed-assets.md): initialized human-readable catalog, including SeeCode as a project-integrated skill tracked by the Skill Manager.
+- [Managed-Asset Catalog](managed-assets.md): initialized human-readable catalog, including the retained global `documd-visuals` skill and retired asset history.
 - [Roadmap](roadmap.md): M2 delivery iterations, including the six-command manager, bounded catalog validation, diagram workflow, and separate secret-management feasibility.
 - [Data contract](data.md): two catalogs and proportionate, secret-free asset assessment records.
 - [Root README](../../README.md): product overview and current status of the default diagram and secret-management capability areas.

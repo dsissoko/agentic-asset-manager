@@ -1,7 +1,7 @@
 # Managed Assets
 
 - Catalog version: 2
-- Last reviewed: 2026-12-02
+- Last reviewed: 2026-12-04
 - Owner: A2M maintainers; user authorization is required for lifecycle and configuration changes
 - Purpose: durable records for assets explicitly tracked or managed by A2M. This catalog is not a search-result log or endorsement list.
 - Schema: [Managed-Asset Catalog Specification](managed-asset-catalog.md)
@@ -37,8 +37,22 @@ No managed agent assets are initialized.
 - **Name / purpose:** SeeCode; project-local diagram authoring/rendering support.
 - **Upstream identity:** `Aryanutkarsh/SeeCode`, `skills/seecode/SKILL.md`, commit `99252b42731e049fc1bbe093c4e508450750b0c7`.
 - **Project path:** `.agents/skills/seecode/`; lock reference: `skills-lock.json` → `skills.seecode`.
-- **Comment:** Tracked by the A2M Skill Manager as a project-integrated skill; present at the project path and its upstream pinned content was checked. The initial installation method is not established, so this record does not claim that the Vercel CLI installed it. Local adaptation on 2026-12-03 adds `metadata.opencode/autoinvoke: false` to prevent OpenCode from advertising it for automatic invocation; explicit loading by skill ID remains available. The local frontmatter therefore differs from the upstream pinned copy; `skills-lock.json` remains the upstream provenance pin and is not a refreshed local-content hash. State: `installed/configured`, but not security-qualified; the available checks are limited. See [DR-0008](../dr/0008-add-pinned-seecode-skill.md) and [extension validation](capability-discovery-extension-validation.md).
+- **Comment:** Previously tracked by the A2M Skill Manager as a project-integrated skill; the initial installation method was not established, and the local frontmatter had an OpenCode-specific adaptation. The user selected `documd-visuals` as the retained diagram capability and authorized removal of SeeCode on 2026-12-04. The project path and lock entry were removed with `skills@1.9.1 remove seecode --agent opencode gemini-cli`; historical provenance and the prior adaptation remain documented in [DR-0008](../dr/0008-add-pinned-seecode-skill.md). State: `retired`.
 - **Scope / targets:** project-local OpenCode discovery; no global installation recorded.
+
+- **A2M ID:** `skill-documd-visuals`
+- **Name / purpose:** `documd-visuals`; creates text-driven Markdown visuals including diagrams, charts, cards, architecture and page layouts.
+- **Upstream identity:** `markdown-viewer/skills`, `documd-visuals/SKILL.md`, installed from the repository default branch on 2026-12-04; discovery source: `markdown-viewer-skills` in [capability-source-catalog.md](capability-source-catalog.md).
+- **Management / scope / targets:** Installed globally with Vercel `skills@1.9.1` using `DO_NOT_TRACK=1` and `SKILLS_API_URL` unset, selected skill `documd-visuals`, target `opencode`; installed path `/home/david/.agents/skills/documd-visuals`. No project `skills-lock.json` entry is expected for this global installation. This project opts into visibility through `.a2m/opencode/config/skills -> ~/.agents/skills`; the symlink is local runtime configuration and is not tracked by Git.
+- **License / compatibility:** Upstream skill package declares CC-BY-4.0. It is instruction-oriented and documents PlantUML, Infographic, Vega/Vega-Lite, ECharts and HTML/CSS figures. The separate CLI and rendering engines are not part of the skill package.
+- **Evidence / disposition:** Static inspection covered `SKILL.md`, `converting.md`, `LICENSE.md`, the bundled goal/engine catalog and file inventory; candidate content was not executed as an installation step. Global inventory reported the skill as `tracked` for OpenCode and Gemini CLI. An OpenCode v2.2.5 standalone run with the same isolated XDG/config paths used by `ocd.sh` listed `documd-visuals`, providing visibility evidence through the project symlink. `DO_NOT_TRACK=1` disables the skills CLI telemetry and its skills.sh audit requests; no external audit is claimed. State: `installed/configured`, not security-qualified.
+- **Lifecycle / limitations:** The global skill content is shared by every project that opts into the compatibility path and global changes affect those projects. Strict project isolation remains available by omitting the symlink. No agents, commands, plugins, credentials, sessions or runtime data are shared.
+
+- **A2M ID:** `skill-visual-diagram`
+- **Name / purpose:** `visual-diagram`; project-local reusable React/shadcn diagram kernel and standalone HTML export workflow.
+- **Upstream identity:** Project-authored/project-integrated skill recorded by [DR-0013](../dr/0013-visual-diagram-kernel-and-standalone-html.md); no external upstream identity or CLI lock entry.
+- **Management / scope / targets:** Previously present at `.agents/skills/visual-diagram/` for OpenCode and Gemini CLI. The user selected `documd-visuals` as the retained diagram capability and authorized removal on 2026-12-04. The project directory was removed; no global installation was present. State: `retired`.
+- **Evidence / disposition:** The tracked skill directory and its bundled kernel sources were removed from the working tree. The historical design decision and validation evidence remain in [DR-0013](../dr/0013-visual-diagram-kernel-and-standalone-html.md). No unrelated `shadcn` skill or global `documd-visuals` asset was removed.
 
 - **A2M ID:** `skill-web-artifacts-builder`
 - **Name / purpose:** `web-artifacts-builder`; guides creation of multi-component React HTML artifacts using React, TypeScript, Vite, Tailwind CSS and shadcn/ui, then bundling them into a self-contained HTML file for Claude conversations.
@@ -52,11 +66,16 @@ No managed agent assets are initialized.
 - **Upstream identity:** User-provided official documentation: <https://ui.shadcn.com/docs/skills>; the documented `shadcn/ui` source redirects to `shadcn-ui/ui`, skill path `skills/shadcn/SKILL.md`, installed commit `c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7`.
 - **Management / scope / targets:** Installed by Vercel `skills@1.9.1` using the documented `shadcn/ui` source selector, project scope, copied to `.agents/skills/shadcn/`; lock reference: `skills-lock.json` → `skills.shadcn` (`tracked`). OpenCode was the selected target; the shared `.agents/skills/` path is also detected by Gemini CLI. No global installation is recorded.
 - **License / compatibility:** Upstream repository declares MIT. The skill activates project-context injection when it finds a `components.json`; this repository has no root `components.json` or `package.json`, so project-aware shadcn context is not currently available here. It remains usable as general shadcn/ui guidance.
-- **Comment / evidence:** User requested installation from the official shadcn skills page, whose documented command is `npx skills add shadcn/ui`. The executed command was `env -u SKILLS_API_URL DO_NOT_TRACK=1 npx skills@1.9.1 add shadcn/ui --skill shadcn --agent opencode`; output reported the `shadcn/ui` → `shadcn-ui/ui` redirect and copied the skill under the project `.agents/skills/` path for OpenCode. `skills-lock.json` records resolved commit `c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7` and content hash `388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8`; `skills@1.9.1 list --json` reports `tracked` and lists OpenCode and Gemini CLI for the shared path. Static inspection covered `SKILL.md`, its referenced rules/documents, and `scripts/showcase-coverage.mjs`; that script only reads component/showcase paths supplied as arguments and prints coverage, and was not executed. The skill's permitted shadcn CLI commands and project context injection were not run. `DO_NOT_TRACK=1` disabled CLI telemetry and skills.sh audit requests; no security audit, qualification or functional test was performed. State: `installed/configured`, not security-qualified.
+- **Comment / evidence:** User requested installation from the official shadcn skills page on 2026-12-02. The skill was subsequently removed on 2026-12-04 because this repository has no independent shadcn application or project configuration and the retained `documd-visuals` workflow does not depend on it. Removal used `skills@1.9.1 remove shadcn --agent opencode gemini-cli`; the project path and `skills-lock.json` entry are absent. The installation and static inspection evidence remains historical. State: `retired`.
 
 ## Tools
 
-No managed binary, CLI, plugin or scanner assets are initialized.
+- **A2M ID:** `tool-markdown-viewer-documd`
+- **Name / purpose:** `@markdown-viewer/documd`; CLI for rendering Markdown and diagram sources to HTML, PDF, DOCX, EPUB, SVG and PNG.
+- **Upstream identity / provenance:** npm package `@markdown-viewer/documd`, version `6.1.1`, installed globally on 2026-12-04; package metadata declares Node.js `>=18` and depends on `playwright-core`.
+- **Management / scope / targets:** Installed with `npm install -g @markdown-viewer/documd`; binary observed at `/home/david/.nvm/versions/node/v22.23.2/bin/documd`; global npm scope. No project dependency or lockfile was changed.
+- **Dependencies / data flow / limitations:** The CLI requires an operational Chrome/Chromium browser for rendering. The environment has Node.js `v22.23.2` and a valid cached Playwright Chromium binary at `$HOME/.cache/ms-playwright/chromium-1252/chrome-linux64/chrome`, reporting Google Chrome for Testing `157.0.8103.15`. Automatic detection looked for `/opt/google/chrome/chrome`; setting `DOCUMD_CHROME_PATH` found the cached browser, which independently launched headless and rendered `about:blank`, but the Markdown export still timed out after 60 seconds. `documd --help` and `documd --version` succeeded. No successful document export is claimed and no source Markdown was modified.
+- **Evidence / disposition:** `documd v6.1.1`, global npm inventory, CLI help, browser version and independent headless launch were verified. The remaining failed render is a `documd` pipeline/runtime timeout after explicit browser selection, not evidence that Chromium is absent. The separately documented CLI and rendering engines declare GPL-3.0-only according to the inspected upstream license notice. State: `installed/configured`, browser available, runtime rendering not yet validated.
 
 ## Change history
 

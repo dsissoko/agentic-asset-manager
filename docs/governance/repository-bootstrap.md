@@ -16,6 +16,101 @@ tree. Confirm `git remote -v` points to the intended repository and
 `git status --short --branch` shows the expected branch and a clean or
 understood working tree.
 
+### Optional: share user-global OpenCode skills with the isolated launcher
+
+`ocd.sh` intentionally keeps each project's OpenCode runtime under
+`.a2m/opencode/`. Strict project isolation is the default and is appropriate
+when skills must be pinned, reviewed or changed independently per project.
+
+If several projects should share common user-managed capabilities, the project
+may opt in to sharing only the global OpenCode skills directory. Create this
+link from the project runtime to the canonical user-global directory. For
+skills installed with the reviewed `skills@1.9.1` adapter, that directory is
+`~/.agents/skills`; native OpenCode-only installations may instead use
+`~/.config/opencode/skills`:
+
+```text
+<project>/.a2m/opencode/config/skills -> ~/.agents/skills
+```
+
+For example, from the project root:
+
+```bash
+global_skills="$HOME/.agents/skills"
+project_skills=".a2m/opencode/config/skills"
+
+test -d "$global_skills"
+mkdir -p "$(dirname "$project_skills")"
+if [ -e "$project_skills" ] || [ -L "$project_skills" ]; then
+  test -L "$project_skills"
+  test "$(readlink "$project_skills")" = "$global_skills"
+else
+  ln -s "$global_skills" "$project_skills"
+fi
+```
+
+Verify the result without replacing a real directory or an unknown link:
+
+```bash
+readlink -f .a2m/opencode/config/skills
+test "$(readlink -f .a2m/opencode/config/skills)" = "$HOME/.agents/skills"
+```
+
+#### Existing project-local skills
+
+A symlink cannot merge a project-local directory with the global directory.
+Before creating it, inspect the target path:
+
+```bash
+project_skills=".a2m/opencode/config/skills"
+if [ -d "$project_skills" ] && [ ! -L "$project_skills" ]; then
+  find "$project_skills" -mindepth 1 -maxdepth 2 -print
+fi
+```
+
+If this prints existing files, do not replace, move or delete them
+automatically. Choose one of these explicit outcomes:
+
+1. Keep the project-local directory and retain strict isolation.
+2. Review and deliberately migrate selected project-local skills to the
+   global directory, checking identity, version, provenance and conflicts
+   first; only then create the link.
+3. Keep the project-local skills and expose the global skills through a
+   separately configured additional OpenCode skills source, if that behavior
+   is supported and intentionally configured.
+
+The bootstrap procedure must refuse to replace a real directory, even if its
+contents appear duplicated globally. Existing `opencode.json`, `service.json`
+and other files directly under `.a2m/opencode/config/` are unrelated to this
+link and must remain untouched. If the path is already a symlink, verify its
+exact target before accepting it; an unknown or broken link requires manual
+inspection.
+
+This option allows a capability such as `documd-visuals` to be installed once
+in `~/.agents/skills/` and made available to multiple projects. It
+avoids duplicating shared skills while leaving project sessions, databases,
+runtime data, state, cache and logs isolated.
+
+The trade-off is intentional: the skills directory is no longer fully
+isolated. A global update or local modification affects every opted-in
+project, and the result is less reproducible than a project-local pinned
+installation. Each project must opt in separately. A project-specific skill
+with the same ID may also interact with OpenCode's normal skill precedence.
+
+The link must point in this direction only. Never make the user-global
+directory point into a project. Do not use this option to share agents,
+commands, plugins, credentials, sessions or other runtime data. To opt out,
+remove only the project link after confirming it is a symlink; do not remove
+the target directory:
+
+```bash
+test -L .a2m/opencode/config/skills
+rm .a2m/opencode/config/skills
+```
+
+If the target path already exists as a real directory or points somewhere
+else, stop and inspect it before changing anything.
+
 ## 2. Optional: configure local GitHub access
 
 This section is only for users who want to manage or contribute through GitHub.
