@@ -1,17 +1,18 @@
 # Agentic Asset Manager
 
-Agentic Asset Manager (A2M) helps users and agents discover, assess, organize, install and maintain reusable agentic assets—agents, skills, MCP servers and related tools—and create specialized agents. Its MVP is organized around six commands: `/search`, `/browse`, `/qualify`, `/install`, `/create-agent` and `/maintain`.
+Agentic Asset Manager (A2M) helps people and agents build a useful professional agent environment from reusable capabilities. It brings together the discovery, assessment, installation and maintenance of agents, skills, MCP servers and related tools, while keeping the resulting environment understandable and adaptable.
 
-## Product capabilities
+## The A2M proposition
 
-A2M is designed to help people compose a useful professional agent environment, not just bootstrap skills. It provides a Finder, type-specific management skills and two catalogs to track discovery sources and assets. Its retained global **documd-visuals** capability supports text-driven diagrams and visual documents that help teams design, explain, present and challenge ideas. This matters because shared visual models make concepts, workflows, assumptions and alternatives easier to discuss.
+A2M is more than a skill installer. It provides a way to compose a project-oriented agent environment: discover suitable capabilities, understand their provenance and limits, install them deliberately, and keep them maintained over time. Its MVP is organized around six complementary workflows: `/search`, `/browse`, `/qualify`, `/install`, `/create-agent` and `/maintain`.
 
-Diagramming and secret management are intended as foundational default capability areas for professional use: teams need both to reason and communicate about their work, and to handle sensitive values responsibly. Their implementation status differs:
+The project also establishes a professional starting point through a reusable bootstrap procedure and a growing selection of complementary capabilities. The initial direction includes:
 
-- **Diagrams:** `documd-visuals` is the retained visual capability, with the separate `@markdown-viewer/documd` CLI available for document rendering. The broader pedagogical workflow—grounding diagrams in project sources and reviewing conceptual clarity—is being evaluated in [issue #46](https://github.com/dsissoko/agentic-asset-manager/issues/46). Rendering alone does not prove a diagram is accurate or effective.
-- **Secrets:** A2M documents safeguards such as keeping secret values out of catalogs, prompts and committed files, but does **not** currently provide an integrated vault workflow spanning developer/agent setup, infrastructure provisioning and deployed applications. That need and the smallest appropriate next step are being assessed in [issue #47](https://github.com/dsissoko/agentic-asset-manager/issues/47); no provider or compatibility is implied.
+- **Project bootstrap:** a practical foundation for setting up the repository, its working practices and its agentic runtime. It is a starting point, not an exhaustive project template.
+- **Documentation and visual communication:** the `docu.md` ecosystem, including `documd-visuals`, provides a direction for producing clear Markdown documents, diagrams and other project visuals.
+- **Secret management:** a necessary part of a professional agent environment and an ongoing area of work, with the appropriate safeguards and integration still to be shaped.
 
-Asset assessment is proportionate to the intended action and target. A2M records what was reviewed, what remains unknown and any relevant limitations; it does not promise an exhaustive audit or universal safety certification.
+This selection is intentionally open-ended. Other agentic assets can be added when they address a real project need and fit the same approach to provenance, assessment, configuration and maintenance. A2M does not promise an exhaustive catalog or universal safety certification; it provides a disciplined way to make and maintain those choices.
 
 This repository is built on a reusable, domain- and stack-agnostic GitHub foundation for projects developed with human and AI contributors.
 
