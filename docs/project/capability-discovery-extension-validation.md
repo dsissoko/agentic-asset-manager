@@ -15,7 +15,7 @@
 | SeeCode smoke command | `node .agents/skills/seecode/scripts/seecode.mjs types` returned 45 diagram types. This executes upstream code and is not a security audit or rendering/export test. |
 | skills.sh CLI source review | Reviewed the `skills@1.9.1` package metadata, command reference, find implementation and telemetry implementation. Approved command pins version 1.9.1, sets `DO_NOT_TRACK=1`, unsets `SKILLS_API_URL`, and retains npx's package confirmation. |
 | External skills.sh query | Not performed; no npx package download or live query was made during this change. |
-| Repository regression tests | `git diff --check`, `bash -n ocd.sh tests/ocd.sh`, and `bash tests/ocd.sh` passed (13 scenarios). |
+| Historical repository regression tests | At the time of this validation, `git diff --check`, launcher syntax checks and `bash tests/ocd.sh` passed (13 scenarios). The temporary launcher test file has since been retired. |
 
 ## Limitations and risks
 

@@ -36,7 +36,5 @@ jobs:
               if p.suffix == '.json': json.loads(p.read_text())
               if p.suffix in ('.yaml', '.yml'): list(yaml.safe_load_all(p.read_text()))
           PY
-      - name: Validate and test OpenCode launcher
-        run: |
-          bash -n ocd.sh tests/ocd.sh
-          bash tests/ocd.sh
+      - name: Validate OpenCode launcher syntax
+        run: bash -n ocd.sh

@@ -13,7 +13,7 @@ Delivered in v0.1.0 and v0.1.1: generic documentation, governance, CI, reusable 
 
 ## Complementary product work
 - #15 — Assess discovery/review tooling only where the existing Finder, catalogs and management skills show a concrete gap; allow a documented no-addition outcome. This is not a prerequisite for the six-command MVP.
-- #46 — Evaluate and integrate a high-quality diagram workflow for designing, explaining, presenting and challenging project ideas; reuse SeeCode and Visual Diagram before adding capabilities.
+- #46 — Evaluate and integrate a high-quality diagram workflow for designing, explaining, presenting and challenging project ideas; use the retained `documd-visuals` capability and assess any remaining gaps before adding capabilities.
 - #47 — Separately assess the future cross-environment secret-management workflow; this feasibility work does not block the six-command MVP.
 
 Prefer assembly and integration of existing capabilities. OpenCode is the primary M2 validation target; do not imply multi-harness parity unless separately evidenced. Asset reviews are proportionate to the risk and intended action, and qualification is not a safety guarantee. Diagram work supports project thinking but does not block basic asset-management workflows. Delivery is measured by accepted outcomes, not predetermined release numbers.

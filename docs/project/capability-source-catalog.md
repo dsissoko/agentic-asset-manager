@@ -94,6 +94,20 @@ The `reference-only` status means this CLI repository is not queried as a candid
 - **Last reviewed / evidence:** 2026-11-30; public repository, skills tree and README inspected.
 - **Terms, access, operations:** repository declares MIT, but individual contribution provenance/license applicability may need review. Respect access limits and attribute original content.
 
+### `markdown-viewer-skills`
+
+- **Name:** docu.md / Markdown Viewer skills repository
+- **Entry role:** repository collection
+- **Canonical location:** <https://github.com/markdown-viewer/skills/tree/main/documd-visuals>
+- **Kind:** publisher repository / collection
+- **Supported asset types:** skill
+- **Documented query method:** inspect the public repository tree and the primary `documd-visuals/SKILL.md`, linked goal guides, engine references, examples and license using currently available read-only web tools. Do not install, execute, authenticate or query a separate API through this source record.
+- **Coverage and limits:** the repository currently exposes one discoverable package, `documd-visuals`, with internal goal and engine guides; it is not a directory of independent skills. Repository default-branch content may change, and the package's documented rendering engines and examples require separate inspection before management or use.
+- **Status:** `enabled`
+- **User approval evidence:** User explicitly approved on 2026-12-04 activating Capability Finder for this newly identified source and asked whether it should be treated as a GitHub source. Approval covers this distinct repository as a read-only skill-discovery source; it does not authorize installation, CLI installation, execution, authentication, or changes to managed assets.
+- **Last reviewed / evidence:** 2026-12-04; public site <https://docu.md/>, extension repository, skills repository, `documd-visuals/SKILL.md`, `converting.md` and `LICENSE.md` inspected. The package identifies itself as CC-BY-4.0; the separately documented `@markdown-viewer/documd` CLI and rendering engines are GPL-3.0-only and are not part of the skill package.
+- **Terms, access, operations:** repository package license is CC-BY-4.0; retain attribution and license notices when sharing the package. Do not conflate this source with the generic GitHub platform or other GitHub repository collections.
+
 ### `openai-skills-docs`
 
 - **Name:** OpenAI skills documentation

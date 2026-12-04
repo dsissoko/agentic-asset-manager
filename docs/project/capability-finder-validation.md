@@ -29,7 +29,7 @@
 | Five skill metadata blocks and names | Local PyYAML check passed: frontmatter parses, each `name` matches its directory, and description/body are present. |
 | Local Markdown links | Local link-target check passed for the changed skill and project Markdown files. |
 | Diff whitespace | `git diff --check` passed after the current alignment edits. |
-| Existing repository checks | `bash -n ocd.sh tests/ocd.sh` and `bash tests/ocd.sh` passed (13 launcher scenarios). These are repository regression checks, not tests of the new skills. |
+| Historical repository checks | At the time of this validation, launcher syntax checks and `bash tests/ocd.sh` passed (13 launcher scenarios). The temporary launcher test file has since been retired; these were not tests of the new skills. |
 | External side effects | The Finder fixture tests did not query third-party sources or install/execute candidates. A separate user-authorized test session performed read-only browsing of three skills collections; its approval does not extend to MCP/tool discovery or any installation/execution. |
 
 ## Limitations and follow-up
