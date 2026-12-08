@@ -2,6 +2,14 @@
 
 Active product specifications belong here. Initialize documents from [project templates](../templates/project/README.md) when scope is authorized. Do not invent requirements or overwrite existing active documents.
 
+## Target multi-project workspace
+
+- [Shared methodology](workspace-methodology.md)
+- [Functional architecture and directory contract](workspace-architecture.md)
+- [Transition roadmap](workspace-transition.md)
+
+The vision now covers the broader workspace; the specifications below retain the existing asset-management subsystem baseline until migration is reviewed.
+
 ## M2 research
 
 - [Vision](vision.md): A2M's product promise and M2 scope.
