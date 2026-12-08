@@ -1,20 +1,26 @@
 # Agentic Asset Manager
 
-Agentic Asset Manager (A2M) helps people and agents build a useful professional agent environment from reusable capabilities. It brings together the discovery, assessment, installation and maintenance of agents, skills, MCP servers and related tools, while keeping the resulting environment understandable and adaptable.
+Agentic Asset Manager (A2M) is a professional multi-project workspace for humans and AI agents, combining a shared methodology, project-specific delivery artifacts and reusable agentic capabilities. Its ambition is to support the entire project lifecycle, from emergence and design to implementation, finalization and delivery.
 
 ## The A2M proposition
 
-A2M is more than a skill installer. It provides a way to compose a project-oriented agent environment: discover suitable capabilities, understand their provenance and limits, install them deliberately, and keep them maintained over time. Its MVP is organized around six complementary workflows: `/search`, `/browse`, `/qualify`, `/install`, `/create-agent` and `/maintain`.
+The target workspace has three complementary foundations:
 
-The project also establishes a professional starting point through a reusable bootstrap procedure and a growing selection of complementary capabilities. The initial direction includes:
+- **Shared methodology:** reusable standards, workflows, templates, governance and the canonical project skeleton.
+- **Project instances:** minimal project-specific artifacts organized into six blocks: governance, configuration management, technical architecture, operations, go-to-market and team.
+- **Agentic asset management:** discovery, qualification, installation, agent creation and maintenance of reusable skills, agents, MCP servers and tools.
 
-- **Project bootstrap:** a practical foundation for setting up the repository, its working practices and its agentic runtime. It is a starting point, not an exhaustive project template.
-- **Documentation and visual communication:** the `docu.md` ecosystem, including `documd-visuals`, provides a direction for producing clear Markdown documents, diagrams and other project visuals.
-- **Secret management:** a necessary part of a professional agent environment and an ongoing area of work, with the appropriate safeguards and integration still to be shaped.
+The target separates `methodology/` from `projects/`, with a native agentic harness (initially OpenCode) and GitHub-based delivery. This is an agreed direction, not a claim that the multi-project workspace is already implemented.
 
-This selection is intentionally open-ended. Other agentic assets can be added when they address a real project need and fit the same approach to provenance, assessment, configuration and maintenance. A2M does not promise an exhaustive catalog or universal safety certification; it provides a disciplined way to make and maintain those choices.
+The existing asset-management MVP remains a foundational subsystem, organized around `/search`, `/browse`, `/qualify`, `/install`, `/create-agent` and `/maintain`. Existing project bootstrap, diagram capabilities (including docu.md and documd-visuals), catalogs and proportionate assessment practices are retained. Cross-environment secret management remains a separate feasibility topic. A2M does not promise universal safety certification.
 
-This repository is built on a reusable, domain- and stack-agnostic GitHub foundation for projects developed with human and AI contributors.
+## Target documentation
+
+- [Vision](docs/project/vision.md)
+- [Project methodology](docs/project/workspace-methodology.md)
+- [Workspace functional architecture](docs/project/workspace-architecture.md)
+- [Transition roadmap](docs/project/workspace-transition.md)
+- [Repositioning decision](docs/dr/0015-reposition-a2m-as-project-workspace.md)
 
 ## Run this repository with OpenCode
 

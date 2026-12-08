@@ -14,3 +14,7 @@
 Create active documents under the matching directory from reusable templates when authorized. Missing active documents are not permission to invent requirements. Keep templates unchanged during product specification work, preserve decision history and synchronize active documentation with actual behavior.
 
 The shared documentation and templates remain in English; user-facing interaction follows [AGENTS.md](../AGENTS.md).
+
+## A2M workspace repositioning
+
+The agreed target is documented in [vision](project/vision.md), [methodology](project/workspace-methodology.md), [functional architecture](project/workspace-architecture.md) and [transition roadmap](project/workspace-transition.md). The existing documentation and templates remain authoritative for current behavior until migration is approved.

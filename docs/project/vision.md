@@ -1,5 +1,11 @@
 # Vision
 
+## Agreed product direction — December 2026
+
+A2M becomes a professional multi-project workspace for humans and agents, supporting project design, execution, governance and delivery through a shared methodology and reusable capabilities. Its value is consistency without duplicated project scaffolding, traceable decisions and delivery evidence, and proportionate selection of agentic assets. Success means a team can instantiate a minimal project, apply a versioned methodology and trace an approved change from intent to delivery. The six project blocks are governance, configuration management, technical architecture, operations, go-to-market and team. See [methodology](workspace-methodology.md), [functional architecture](workspace-architecture.md) and [transition](workspace-transition.md). The target is not yet implemented; no new application, orchestrator or provider is selected.
+
+## Existing asset-management subsystem (M2 baseline)
+
 Agentic Asset Manager helps users and agents discover, assess, organize, install and maintain reusable agentic assets (agent definitions, skills, MCP servers and related tools).
 
 ## Problem and opportunity
