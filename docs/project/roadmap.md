@@ -23,3 +23,7 @@ Prefer assembly and integration of existing capabilities. OpenCode is the primar
 - OpenCode lead: [GCS-ZHN opencode-agent-creator](https://github.com/GCS-ZHN/opencode-agents/blob/main/skills/opencode-agent-creator/SKILL.md).
 - Alternative: [tumf opencode-agent-creator](https://github.com/tumf/skills/blob/main/opencode-agent-creator/SKILL.md).
 These source files are publicly discoverable, not qualified. Verify license, pinned version, dependencies, static security, current OpenCode schema and isolated functional/permission tests before adoption.
+
+## Beyond M2 — multi-project workspace
+
+The approved repositioning broadens the product beyond capability management. See the [transition roadmap](workspace-transition.md) for proposed sequencing. Existing M2 commitments are preserved pending audit and explicit reprioritization.
